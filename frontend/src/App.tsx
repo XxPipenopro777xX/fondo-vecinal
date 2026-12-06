@@ -4,15 +4,13 @@ import type { Config, Organizacion } from './types'
 import RadarFondos from './components/RadarFondos'
 import FichaFondo from './components/FichaFondo'
 import Calendario from './components/Calendario'
-import MapaAdjudicaciones from './components/MapaAdjudicaciones'
 import PerfilForm from './components/PerfilForm'
 
 // Contrato de props de cada componente (cada uno pide sus propios datos a la API):
 //   <RadarFondos organizacionId fechaReferencia onSelectFondo />
 //   <FichaFondo fondoId organizacionId onClose />   (incluye Checklist y normativa)
 //   <Calendario organizacionId fechaReferencia onSelectFondo />
-//   <MapaAdjudicaciones />
-//   <PerfilForm organizacion onSaved onCancel />      (organizacion null = crear perfil nuevo)
+//   <PerfilForm organizacion comunas onSaved onCancel />  (organizacion null = crear perfil nuevo)
 
 const LS_ORG = 'fv_org_id'
 
@@ -115,6 +113,7 @@ export default function App() {
         <div className="mx-auto max-w-6xl px-4 pt-6">
           <PerfilForm
             organizacion={editando === 'editar' ? org : null}
+            comunas={config.comunas}
             onSaved={onSaved}
             onCancel={() => setEditando(null)}
           />
@@ -129,9 +128,6 @@ export default function App() {
           <aside>
             <Calendario organizacionId={org.id} fechaReferencia={fechaRef} onSelectFondo={setFondoId} />
           </aside>
-          <section className="lg:col-span-3">
-            <MapaAdjudicaciones />
-          </section>
         </main>
       )}
 

@@ -431,10 +431,155 @@ def parse_nunoa(pdf: dict, adjudicado: bool) -> list[dict]:
     return out
 
 
+# (documento, condicion, codigo, pagina, cita) por fondo concursable 2026 de Ñuñoa
+_NU_TABLA = {
+    "postulacion": "Inicio y cierre de postulacionesInicio y cierre de postulaciones 14 de mayo14 de mayo 29 de mayo29 de mayo",
+    "evaluacion": "Evaluación técnicaEvaluación técnica 5 de junio5 de junio 12 de junio12 de junio",
+    "adjudicacion": "Aprobación del Concejo MunicipalAprobación del Concejo Municipal 17 de junio (fecha de concejo municipal)17 de junio (fecha de concejo municipal)\nPublicación de resultadosPublicación de resultados 18 de junio18 de junio",
+    "rendicion": "Rendición de cuentasRendición de cuentas Hasta el 31 de diciembre de 2026Hasta el 31 de diciembre de 2026",
+}
+_NU_COMUN_CB = [  # Corazon de Barrio y Ñuñoa + Segura comparten texto en p.3 (misma pagina)
+    ("Personalidad jurídica y directiva vigentes", "Al momento de la postulación", "personalidad_juridica", 3,
+     "Contar con Personalidad Jurídica y Directiva Vigente al momento de la postulación"),
+    ("Inscripción en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)", None,
+     "registro_19862", 3, "Estar inscrito en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)"),
+    ("Rendiciones de cuentas al día con la Municipalidad", "Fondos de años anteriores", None, 3,
+     "deberán estar al día en rendiciones de cuentas de recursos otorgados por la Municipalidad"),
+    ("Antigüedad de dos años como organización constituida", None, None, 3,
+     "Tener antigüedad de dos años como organización constituida"),
+    ("Certificado de Directorio Vigente o de Personería del representante legal", "Emitido por organismo competente (OBLIGATORIO)",
+     "vigencia_directiva", 3, "Directorio Vigente (para organizaciones comunitarias y/o funcionales) o de Personería del"),
+    ("Fotocopia del carnet de identidad del representante legal", "Vigente, por ambos lados (OBLIGATORIO)", None, 3,
+     "Carnet de Identidad vigente del representante legal por ambos lados"),
+    ("E-RUT de la organización", "Emitido por el SII (OBLIGATORIO)", None, 3, "E-RUT de la Organización emitido por SII"),
+    ("Certificado de vigencia de la organización", "Antigüedad no mayor a 30 días (OBLIGATORIO)", "personalidad_juridica", 3,
+     "Vigencia de la Organización (antigüedad no mayor a 30 días)"),
+    ("Certificado de inscripción en el Registro Ley 19.862", "Registro Central de Colaboradores del Estado (OBLIGATORIO)",
+     "registro_19862", 3, "inscripción en el Registro Ley 19.862 (Registro Central de Colaboradores del Estado)"),
+    ("Fotocopia de la cuenta bancaria de la organización", "Plazo extraordinario de 60 días corridos desde la adjudicación si no tiene (OBLIGATORIO)",
+     None, 3, "Fotocopia de la cuenta bancaria a nombre de la organización"),
+    ("Anexo 1: Formulario de Proyecto", "OBLIGATORIO", None, 3, "Anexo 1: Formulario de Proyecto"),
+    ("Anexo 2: Carta de Compromiso de la directiva", "Aceptando bases y ejecución del proyecto, firmada (OBLIGATORIO)", None, 3,
+     "Anexo 2: Carta de Compromiso de la directiva (aceptando bases y ejecución del proyecto)"),
+]
+NUNOA_2026 = [
+    dict(slug="nunoa-fondeve-2026", nombre="Fondo de Desarrollo Vecinal (FONDEVE) Ñuñoa 2026",
+         src="nunoa_bases_fondeve_2026.json", monto=("monto máximo de $5.000.000", 2),
+         tipos=["junta_vecinos"],
+         benef=("Exclusivamente las Juntas de Vecinos de la comuna de Ñuñoa, que cuenten con su directorio activo, actualizado y vigente", 2),
+         benef_txt="Juntas de Vecinos de Ñuñoa con directorio activo, actualizado y vigente; organizaciones funcionales o de copropiedad solo patrocinadas por una Junta de Vecinos",
+         reqs=[
+             ("Directorio activo, actualizado y vigente (Junta de Vecinos)", "Postulación directa", "vigencia_directiva", 2,
+              "Exclusivamente las Juntas de Vecinos de la comuna de Ñuñoa, que cuenten con su directorio activo, actualizado y vigente"),
+             ("Personalidad jurídica y directiva vigentes", "Durante todo el proceso del concurso", "personalidad_juridica", 2,
+              "Contar con personalidad jurídica y directiva vigente durante todo el proceso del concurso"),
+             ("Inscripción en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)", None, "registro_19862", 2,
+              "Estar inscritas en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)"),
+             ("Cuentas de fondos públicos municipales anteriores rendidas y aprobadas", None, None, 2,
+              "Tener rendidas y aprobadas las cuentas de fondos públicos municipales otorgados en años anteriores"),
+             ("Antigüedad de dos años desde la constitución", None, None, 3,
+              "Tener una antigüedad de dos años contados desde su constitución"),
+             ("Fotocopia del carnet de identidad del representante legal", "Vigente", None, 3,
+              "Fotocopia del Carnet de Identidad vigente, del representante legal"),
+             ("E-RUT de la organización", "Emitido por el SII", None, 3, "E-RUT de la Organización emitido por SII"),
+             ("Certificado de vigencia de la organización", "Antigüedad no mayor a 30 días; Registro Civil o Secretaría Municipal",
+              "personalidad_juridica", 3,
+              "(antigüedad no mayor a 30 días) emitido por el Registro Civil o Secretaría Municipal"),
+             ("Certificado de directorio vigente", None, "vigencia_directiva", 3, "Certificado de Directorio Vigente"),
+             ("Fotocopia de la cuenta bancaria de la institución", "Plazo extraordinario de 60 días si no tiene cuenta", None, 3,
+              "Fotocopia de la cuenta bancaria a nombre de la institución"),
+             ("Certificado de inscripción en el Registro Central de Colaboradores del Estado (Ley 19.862)", None, "registro_19862", 3,
+              "Certificado de inscripción en el Registro Central de Colaboradores del Estado (Ley 19.862)"),
+             ("Anexo 1: Formulario de Proyecto FONDEVE", "Completo", None, 3, "Anexo 1: Formulario de Proyecto FONDEVE completo"),
+             ("Anexo 2: Carta de Aceptación de las Bases", None, None, 3, "Anexo 2: Carta de Aceptación de las Bases"),
+             ("Anexo 3: Compromiso de la directiva", None, None, 3, "Anexo 3: Compromiso de la directiva"),
+             ("Documentación técnica y autorizaciones para intervenir Bienes Nacionales de Uso Público (BNUP)",
+              "Solo si el proyecto interviene BNUP", None, 2,
+              "las organizaciones deberán adjuntar la documentación técnica y administrativa que acredite la factibilidad de su ejecución"),
+         ]),
+    dict(slug="nunoa-corazon-de-barrio-2026", nombre="Corazón de Barrio Ñuñoa 2026",
+         src="nunoa_bases_corazon_barrio_2026.json", monto=("monto máximo de $3.000.000", 2),
+         tipos=["junta_vecinos", "organizacion_funcional", "otra_osc"],
+         benef=("Podrán postular organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en la comuna de Ñuñoa", 2),
+         benef_txt="Organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en Ñuñoa (juntas de vecinos, comités de seguridad, copropiedades con personalidad jurídica, entre otras); la presentación menciona también fundaciones y corporaciones",
+         reqs=[(d, c, k, 2, t) if t.startswith("Contar con Personalidad") else (d, c, k, pg, t)
+               for d, c, k, pg, t in _NU_COMUN_CB]),  # en Corazón de Barrio esa línea cae en p.2
+    dict(slug="nunoa-mas-segura-2026", nombre="Ñuñoa más Segura 2026",
+         src="nunoa_bases_mas_segura_2026.json", monto=("monto máximo de $3.000.000", 2),
+         tipos=["junta_vecinos", "organizacion_funcional"],
+         benef=("Podrán postular organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en la comuna de Ñuñoa", 3),
+         benef_txt="Organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en Ñuñoa (juntas de vecinos, comités de seguridad, copropiedades con personalidad jurídica, entre otras)",
+         reqs=_NU_COMUN_CB + [
+             ("Permiso de obra menor (o similar) para instalaciones permanentes en espacio público", "Solo si el proyecto deja una instalación permanente", None, 2,
+              "debe adjuntar al momento de postular el permiso de obra menor y/o similar que corresponda"),
+         ]),
+]
+
+
+def norm_nunoa_fondos() -> list[dict]:
+    out = []
+    for cfg in NUNOA_2026:
+        src = PDF_DIR / cfg["src"]
+        pdf = load_json(src)
+        url = pdf["fuente_url"]
+        pages = {p["pagina"]: p["texto"] for p in pdf["paginas"]}
+        slug = cfg["slug"]
+
+        def check(cita: str, pag: int) -> bool:
+            STATS["citas_total"] += 1
+            ok = cita_en_pagina(cita, pages.get(pag, ""))
+            if ok:
+                STATS["citas_ok"] += 1
+            else:
+                issue(f"{slug}: cita descartada (no verifica en p.{pag}): «{cita[:90]}»")
+            return ok
+
+        reqs = []
+        for doc, cond, cod, pag, cita in cfg["reqs"]:
+            if check(cita, pag):
+                reqs.append(dict(documento=doc, condicion=cond, codigo=cod, cita_textual=cita,
+                                 pagina=pag, fuente_url=url))
+                STATS["req_rows"] += 1
+        # monto
+        m = re.search(r"(\d{1,3}(?:\.\d{3})+)", cfg["monto"][0])
+        monto = int(m.group(1).replace(".", "")) if m and check(cfg["monto"][0], cfg["monto"][1]) else None
+        if monto is None:
+            issue(f"{slug}: monto máximo no verificado -> monto_max=None")
+        benef = cfg["benef_txt"] if check(*cfg["benef"]) else None
+        hitos = []
+        fechas = {"postulacion": (date(2026, 5, 14), date(2026, 5, 29)),
+                  "evaluacion": (date(2026, 6, 5), date(2026, 6, 12)),
+                  "adjudicacion": (date(2026, 6, 17), date(2026, 6, 18)),
+                  "rendicion": (None, date(2026, 12, 31))}
+        for et, (ini, fin) in fechas.items():
+            if check(_NU_TABLA[et], 2):
+                hitos.append(dict(etapa=et, fecha_inicio=ini, fecha_fin=fin, fuente_url=url))
+        ini, fin = fechas["postulacion"]
+        out.append(dict(
+            slug=slug, nombre=cfg["nombre"], institucion="Ilustre Municipalidad de Ñuñoa", comuna="Ñuñoa",
+            alcance="comunal", monto_max=monto, fecha_inicio=ini, fecha_fin=fin, beneficiarios=benef,
+            tipos_org=cfg["tipos"], url_bases=url, fuente_url=url, extraido_en=mtime(src),
+            confianza=confianza(fin, monto, True, False), requisitos=reqs, hitos=hitos))
+    issue("nunoa 2026 (FONDEVE, Corazón de Barrio, Ñuñoa más Segura): el calendario p.2 no trae año en "
+          "las fechas de postulación/evaluación/adjudicación ('14 de mayo'); se asumió 2026 (decreto del 13-05-2026) "
+          "-> fecha inferida, confianza -0.2.")
+    issue("nunoa 2026: sin hito 'subsanacion': las bases no fijan etapa de subsanación (solo 'Revisión de admisibilidad' "
+          "1-4 de junio). Hito adjudicacion = Aprobación del Concejo (17-jun) a Publicación de resultados (18-jun), "
+          "fechas 'podrán variar' según las bases. Rendición: solo fecha_fin 31-12-2026.")
+    issue("nunoa 2026: tipos_org inferidos: FONDEVE solo juntas de vecinos (organizaciones funcionales/copropiedad "
+          "solo vía patrocinio de una JJVV); Corazón de Barrio incluye otra_osc por mención de fundaciones y "
+          "corporaciones en la presentación; Más Segura = juntas de vecinos y organizaciones funcionales "
+          "(comités de seguridad y copropiedades quedan bajo 'entre otras').")
+    issue("nunoa 2026: la p.7 de cada PDF solo trae firma electrónica; los nombres de autoridades firmantes y "
+          "direcciones no se copiaron. Montos: FONDEVE $5.000.000 por proyecto; Corazón de Barrio y Más Segura "
+          "$3.000.000 por proyecto (fondo total $100.000.000 c/u, no modelado).")
+    return out
+
+
 def norm_nunoa() -> None:
     adj = parse_nunoa(load_json(PDF_DIR / "nunoa_adjudicados.json"), True)
     noadj = parse_nunoa(load_json(PDF_DIR / "nunoa_no_adjudicados.json"), False)
-    write_clean("nunoa", [], dedup_adjs(adj + noadj))
+    write_clean("nunoa", norm_nunoa_fondos(), dedup_adjs(adj + noadj))
     issue("nunoa: sin direcciones, RUT ni montos en las nóminas; mapa a nivel de comuna. Se revisaron "
           "manualmente los nombres cortos sin palabra de organización: todos son organizaciones "
           "(p. ej. 'Teatro La Raíz'), ninguna fila omitida por persona natural.")

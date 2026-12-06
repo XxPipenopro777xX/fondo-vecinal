@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, clp, fecha } from '../api'
-import type { MatchResponse, ResultadoMatch } from '../types'
+import type { EstadoPostulacion, MatchResponse, ResultadoMatch } from '../types'
 
 interface Props {
   organizacionId: number
@@ -8,13 +8,28 @@ interface Props {
   onSelectFondo: (id: number) => void
 }
 
+type Filtro = 'todos' | EstadoPostulacion
+
+const FILTROS: { id: Filtro; label: string }[] = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'abierta', label: 'Disponibles' },
+  { id: 'proxima', label: 'Abren pronto' },
+  { id: 'cerrada', label: 'No disponibles (cerrados)' },
+  { id: 'sin_fecha', label: 'Sin fecha publicada' },
+]
+
+const pasaFiltro = (r: ResultadoMatch, f: Filtro) => f === 'todos' || r.estado_postulacion === f
+
 const FOCO =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700'
 
-function Urgencia({ dias }: { dias: number | null }) {
+function Urgencia({ dias, estado }: { dias: number | null; estado: EstadoPostulacion }) {
   let cls = 'bg-gray-100 text-gray-800'
   let txt = 'sin fecha'
-  if (dias != null) {
+  if (estado === 'proxima') {
+    cls = 'bg-sky-100 text-sky-900'
+    txt = 'abre pronto'
+  } else if (dias != null) {
     if (dias <= 7) cls = 'bg-red-100 text-red-800'
     else if (dias <= 21) cls = 'bg-amber-100 text-amber-900'
     else cls = 'bg-green-100 text-green-800'
@@ -32,7 +47,7 @@ function Tarjeta({ r, onSelectFondo }: { r: ResultadoMatch; onSelectFondo: (id: 
           <h3 className="text-lg font-semibold text-gray-900">{f.nombre}</h3>
           <p className="text-sm text-gray-700">{f.institucion}</p>
         </div>
-        <Urgencia dias={r.dias_para_cierre} />
+        <Urgencia dias={r.dias_para_cierre} estado={r.estado_postulacion} />
       </div>
 
       <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-800">
@@ -103,6 +118,7 @@ export default function RadarFondos({ organizacionId, fechaReferencia, onSelectF
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [abierto, setAbierto] = useState(false)
+  const [filtro, setFiltro] = useState<Filtro>('todos')
 
   useEffect(() => {
     let vigente = true
@@ -130,8 +146,10 @@ export default function RadarFondos({ organizacionId, fechaReferencia, onSelectF
   }
   if (!data) return null
 
-  const si = data.resultados.filter((r) => r.califica)
-  const no = data.resultados.filter((r) => !r.califica)
+  const conteo = (f: Filtro) => data.resultados.filter((r) => pasaFiltro(r, f)).length
+  const visibles = data.resultados.filter((r) => pasaFiltro(r, filtro))
+  const si = visibles.filter((r) => r.califica)
+  const no = visibles.filter((r) => !r.califica)
 
   return (
     <section aria-busy={cargando} aria-label="Radar de fondos">
@@ -144,7 +162,25 @@ export default function RadarFondos({ organizacionId, fechaReferencia, onSelectF
         </p>
       </header>
 
-      {si.length === 0 && (() => {
+      <div role="group" aria-label="Filtrar por disponibilidad" className="mb-4 flex flex-wrap gap-2">
+        {FILTROS.filter((f) => f.id === 'todos' || conteo(f.id) > 0 || f.id === 'abierta').map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={filtro === f.id}
+            onClick={() => setFiltro(f.id)}
+            className={`rounded-full border px-3 py-1 text-sm font-medium ${FOCO} ${
+              filtro === f.id
+                ? 'border-gray-900 bg-gray-900 text-white'
+                : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100'
+            }`}
+          >
+            {f.label} ({conteo(f.id)})
+          </button>
+        ))}
+      </div>
+
+      {si.length === 0 && filtro === 'todos' && (() => {
         const soloPlazo = no.filter(
           (r) => r.bloqueos.length > 0 && r.bloqueos.every((b) => b.startsWith('Postulación cerrada')),
         )

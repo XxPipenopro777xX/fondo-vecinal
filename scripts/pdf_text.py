@@ -21,6 +21,10 @@ FUENTES = {
     "lapintana_bases_pmv_2026.pdf": "https://pmv.dideco.cl/Bases-Fondo-PMV-2026-Con-Todas-Las-Organizaciones.pdf",
     "nunoa_adjudicados.pdf": "https://www.nunoa.cl/app/uploads/2025/11/FONDOS-CONCURSABLES-ADJUDICADOS.pdf",
     "nunoa_no_adjudicados.pdf": "https://www.nunoa.cl/app/uploads/2025/10/FONDOS-CONCURSABLES-NO-ADJUDICADOS.pdf",
+    # Bases 2026 de Ñuñoa (convocatoria: nunoa.cl/nunoa-abre-la-convocatoria-a-los-fondos-concursables-2026/)
+    "nunoa_bases_fondeve_2026.pdf": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf",
+    "nunoa_bases_corazon_barrio_2026.pdf": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf",
+    "nunoa_bases_mas_segura_2026.pdf": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf",
 }
 
 

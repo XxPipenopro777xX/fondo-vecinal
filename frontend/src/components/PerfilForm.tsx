@@ -5,6 +5,7 @@ import type { Organizacion, PerfilIn, TipoOrg } from '../types'
 
 interface Props {
   organizacion: Organizacion | null
+  comunas: string[] // comunas habilitadas (GET /config)
   onSaved: (o: Organizacion) => void
   onCancel: () => void
 }
@@ -18,18 +19,11 @@ const TIPOS: { valor: TipoOrg; etiqueta: string }[] = [
   { valor: 'otra_osc', etiqueta: 'Otra organización sin fines de lucro' },
 ]
 
-const COMUNAS = [
-  'Santiago', 'Ñuñoa', 'La Pintana', 'Pudahuel', 'Providencia', 'Estación Central', 'Independencia',
-  'Recoleta', 'San Miguel', 'Macul', 'La Florida', 'Puente Alto', 'Maipú',
-]
-
-const normaliza = (s: string) => s.trim().toLocaleLowerCase('es-CL')
-
 const inputCls =
   'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 ' +
   'focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30 aria-[invalid=true]:border-red-600'
 
-export default function PerfilForm({ organizacion, onSaved, onCancel }: Props) {
+export default function PerfilForm({ organizacion, comunas, onSaved, onCancel }: Props) {
   const [nombre, setNombre] = useState(organizacion?.nombre ?? '')
   const [tipo, setTipo] = useState<string>(organizacion?.tipo ?? '')
   const [comuna, setComuna] = useState(organizacion?.comuna ?? '')
@@ -41,13 +35,10 @@ export default function PerfilForm({ organizacion, onSaved, onCancel }: Props) {
   const [errApi, setErrApi] = useState('')
   const [guardando, setGuardando] = useState(false)
 
-  const comunaConocida = COMUNAS.some((c) => normaliza(c) === normaliza(comuna))
-  const mostrarNota = comuna.trim() !== '' && !comunaConocida
-
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     const eT = tipo ? '' : 'Elige el tipo de organización.'
-    const eC = comuna.trim() ? '' : 'Indica tu comuna.'
+    const eC = comunas.includes(comuna) ? '' : 'Elige tu comuna.'
     setErrTipo(eT)
     setErrComuna(eC)
     setErrApi('')
@@ -56,7 +47,7 @@ export default function PerfilForm({ organizacion, onSaved, onCancel }: Props) {
     const perfil: PerfilIn = {
       nombre: nombre.trim() || 'Mi organización',
       tipo: tipo as TipoOrg,
-      comuna: comuna.trim(),
+      comuna,
       fecha_vigencia_directiva: fechaVig || null,
       inscrita_19862: i19862,
       inscrita_registro_municipal: iMuni,
@@ -127,28 +118,22 @@ export default function PerfilForm({ organizacion, onSaved, onCancel }: Props) {
           <label htmlFor="pf-comuna" className="block text-sm font-medium text-slate-800">
             Comuna
           </label>
-          <input
+          <select
             id="pf-comuna"
-            type="text"
-            list="pf-comunas"
             required
-            autoComplete="off"
             value={comuna}
             onChange={(e) => { setComuna(e.target.value); setErrComuna('') }}
             aria-invalid={errComuna ? true : undefined}
-            aria-describedby={[errComuna ? 'pf-comuna-error' : '', mostrarNota ? 'pf-comuna-nota' : '']
-              .filter(Boolean).join(' ') || undefined}
+            aria-describedby={errComuna ? 'pf-comuna-error' : 'pf-comuna-nota'}
             className={inputCls}
-          />
-          <datalist id="pf-comunas">
-            {COMUNAS.map((c) => <option key={c} value={c} />)}
-          </datalist>
+          >
+            <option value="">Elige una comuna…</option>
+            {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
           {errComuna && <p id="pf-comuna-error" className="mt-1 text-sm text-red-700">{errComuna}</p>}
-          {mostrarNota && (
-            <p id="pf-comuna-nota" className="mt-1 text-sm text-slate-500">
-              Los fondos regionales se marcarán 'por verificar' para esta comuna.
-            </p>
-          )}
+          <p id="pf-comuna-nota" className="mt-1 text-sm text-slate-500">
+            Por ahora la plataforma cubre {comunas.join(', ')}.
+          </p>
         </div>
 
         <div>

@@ -51,6 +51,18 @@ class ResultadoMatch:
     bloqueos: list[str] = field(default_factory=list)  # por qué no
     por_verificar: list[str] = field(default_factory=list)  # requisitos que el perfil no cubre
     dias_para_cierre: Optional[int] = None
+    estado_postulacion: str = "sin_fecha"  # abierta | proxima | cerrada | sin_fecha
+
+
+def estado_postulacion(fecha_inicio: Optional[date], fecha_fin: Optional[date], hoy: date) -> str:
+    """Disponibilidad del fondo a la fecha `hoy`, independiente del perfil."""
+    if fecha_fin is not None and fecha_fin < hoy:
+        return "cerrada"
+    if fecha_inicio is not None and fecha_inicio > hoy:
+        return "proxima"
+    if fecha_fin is None and fecha_inicio is None:
+        return "sin_fecha"
+    return "abierta"
 
 
 def _norm(s: Optional[str]) -> str:
@@ -60,11 +72,14 @@ def _norm(s: Optional[str]) -> str:
     return "".join(c for c in s if not unicodedata.combining(c)).strip()
 
 
-# Comunas de la demo (todas en la Región Metropolitana). Ampliar al sumar fuentes.
-_COMUNA_REGION = {_norm(c): "Metropolitana" for c in (
-    "Santiago", "Ñuñoa", "La Pintana", "Pudahuel", "Providencia", "Estación Central",
-    "Independencia", "Recoleta", "San Miguel", "Macul", "La Florida", "Puente Alto", "Maipú",
-)}
+# Comunas habilitadas en la plataforma (todas en la Región Metropolitana).
+COMUNAS = ("Santiago", "Ñuñoa", "La Pintana", "Pudahuel")
+_COMUNA_REGION = {_norm(c): "Metropolitana" for c in COMUNAS}
+
+
+def comuna_canonica(comuna: Optional[str]) -> Optional[str]:
+    """Nombre oficial de una comuna habilitada ("nunoa" -> "Ñuñoa"), o None si no está habilitada."""
+    return next((c for c in COMUNAS if _norm(c) == _norm(comuna)), None)
 
 
 def region_de_comuna(comuna: Optional[str]) -> Optional[str]:
@@ -85,10 +100,14 @@ def evaluar(org: OrgLike, fondo: FondoLike, requisitos: Sequence[RequisitoLike],
     r = ResultadoMatch(fondo_id=fondo.id, nombre=fondo.nombre, califica=True)
 
     # Plazo
+    inicio = getattr(fondo, "fecha_inicio", None)
+    r.estado_postulacion = estado_postulacion(inicio, fondo.fecha_fin, hoy)
     if fondo.fecha_fin is not None:
         r.dias_para_cierre = (fondo.fecha_fin - hoy).days
         if r.dias_para_cierre < 0:
             r.bloqueos.append(f"Postulación cerrada el {fondo.fecha_fin.isoformat()}")
+        elif r.estado_postulacion == "proxima":
+            r.motivos.append(f"Postulación abre el {inicio.isoformat()} (en {(inicio - hoy).days} días)")
         else:
             r.motivos.append(f"Postulación abierta: cierra en {r.dias_para_cierre} días ({fondo.fecha_fin.isoformat()})")
     else:

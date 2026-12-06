@@ -74,12 +74,12 @@ def main() -> None:
     paso(5, "Próxima fecha límite", p is not None,
          f"{p['etapa']} · {p['fondo']} · {p['fecha_fin']} (faltan {dias} días) · {len(cal['eventos'])} hitos en calendario" if p else "sin hitos")
 
-    # 6. Mapa de adjudicaciones Santiago y Ñuñoa
+    # 6. Adjudicaciones Santiago y Ñuñoa (resumen por comuna; el mapa se retiró de la UI)
     a = c.get("/adjudicaciones", params={"limit": 1}).json()
-    comunas = {f["properties"]["comuna"]: f["properties"] for f in a["geojson"]["features"]}
-    paso(6, "Mapa de adjudicaciones", {"Santiago", "Ñuñoa"} <= set(comunas),
+    comunas = {r["comuna"]: r for r in a["resumen"]}
+    paso(6, "Adjudicaciones por comuna", {"Santiago", "Ñuñoa"} <= set(comunas),
          " · ".join(f"{k}: {v['adjudicados']} adjudicados, {v['no_adjudicados']} no adjudicados, años {v['anios']}"
-                    for k, v in comunas.items()) + "\n        (nivel comuna: las nóminas no publican direcciones)")
+                    for k, v in comunas.items()))
 
     print(f"\nDemo completa: {len(PASOS_OK)}/6 pasos OK.")
 

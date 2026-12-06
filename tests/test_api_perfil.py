@@ -77,3 +77,12 @@ def test_match_perfil_ad_hoc_no_modifica_bd():
     assert m.status_code == 200 and m.json()["califica_n"] == 0
     orgs = c.get("/organizaciones").json()
     assert orgs[0]["comuna"] == "Santiago"
+
+
+def test_solo_comunas_habilitadas():
+    c = _client()
+    assert c.get("/config").json()["comunas"] == ["Santiago", "Ñuñoa", "La Pintana", "Pudahuel"]
+    assert c.post("/organizaciones", json={**PERFIL, "comuna": "Providencia"}).status_code == 422
+    r = c.post("/organizaciones", json={**PERFIL, "comuna": "nunoa"})
+    assert r.status_code == 201 and r.json()["comuna"] == "Ñuñoa"  # se normaliza al nombre oficial
+    assert c.post("/match", json={"organizacion_id": 1, "comuna": "Maipú"}).status_code == 422

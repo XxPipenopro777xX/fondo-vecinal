@@ -203,3 +203,14 @@ def test_caso_11_region_de_comuna_tolera_tildes_y_mayusculas():
 
 def test_caso_11_region_de_comuna_desconocida_es_none():
     assert region_de_comuna("Arica") is None
+
+
+def test_estado_postulacion():
+    from backend.app.match import estado_postulacion as ep
+    hoy = date(2026, 3, 20)
+    assert ep(date(2026, 3, 16), date(2026, 4, 10), hoy) == "abierta"
+    assert ep(date(2026, 3, 16), date(2026, 3, 20), hoy) == "abierta"  # borde: cierra hoy
+    assert ep(date(2026, 3, 21), date(2026, 4, 10), hoy) == "proxima"
+    assert ep(date(2026, 1, 1), date(2026, 3, 19), hoy) == "cerrada"
+    assert ep(None, None, hoy) == "sin_fecha"
+    assert ep(None, date(2026, 4, 1), hoy) == "abierta"

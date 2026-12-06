@@ -1,6 +1,6 @@
 # Fondo Vecinal
 
-Plataforma que ayuda a juntas de vecinos de Santiago de Chile a encontrar fondos concursables, cumplir sus requisitos, entender la normativa (vía Croma), no perder plazos y ver el mapa de adjudicaciones.
+Plataforma que ayuda a juntas de vecinos de Santiago de Chile a encontrar fondos concursables, cumplir sus requisitos, entender la normativa (vía Croma) y no perder plazos. Comunas habilitadas: Santiago, Ñuñoa, La Pintana y Pudahuel.
 
 ## Backend
 
@@ -43,7 +43,7 @@ Organización: **Junta de Vecinos Barrio Matta Sur (FICTICIA)**, Santiago. La de
    ```
 3. Abrir http://localhost:5173 y recorrer:
    perfil → "Calificas a N fondos" → ficha FONDEVE con requisitos citados (bases, pág. N) →
-   normativa Ley 19.418 (Croma) → calendario con la próxima fecha límite → mapa de adjudicaciones Santiago y Ñuñoa.
+   normativa Ley 19.418 (Croma) → calendario con la próxima fecha límite. Con "Ingresar mis datos" puedes usar tu propio perfil.
 4. Verificación automática del recorrido: `.venv/Scripts/python scripts/demo_e2e.py`
 
-Limitaciones conocidas: ver `data/issues.md` (Ley 19.418 no indexada en Croma: se muestran dictámenes de Contraloría que la citan; mapa a nivel de comuna; La Pintana con PDF escaneado).
+Limitaciones conocidas: ver `data/issues.md` (Ley 19.418 no indexada en Croma: se muestran dictámenes de Contraloría que la citan; La Pintana con PDF escaneado).

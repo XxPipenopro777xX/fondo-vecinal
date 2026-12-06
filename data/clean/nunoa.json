@@ -1,6 +1,471 @@
 {
   "fuente": "nunoa",
-  "fondos": [],
+  "fondos": [
+    {
+      "slug": "nunoa-fondeve-2026",
+      "nombre": "Fondo de Desarrollo Vecinal (FONDEVE) Ñuñoa 2026",
+      "institucion": "Ilustre Municipalidad de Ñuñoa",
+      "comuna": "Ñuñoa",
+      "region": "Metropolitana",
+      "alcance": "comunal",
+      "monto_max": 5000000,
+      "fecha_inicio": "2026-05-14",
+      "fecha_fin": "2026-05-29",
+      "beneficiarios": "Juntas de Vecinos de Ñuñoa con directorio activo, actualizado y vigente; organizaciones funcionales o de copropiedad solo patrocinadas por una Junta de Vecinos",
+      "tipos_org": [
+        "junta_vecinos"
+      ],
+      "url_bases": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf",
+      "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf",
+      "extraido_en": "2026-12-05T23:37:32",
+      "confianza": 0.8,
+      "requisitos": [
+        {
+          "documento": "Directorio activo, actualizado y vigente (Junta de Vecinos)",
+          "condicion": "Postulación directa",
+          "codigo": "vigencia_directiva",
+          "cita_textual": "Exclusivamente las Juntas de Vecinos de la comuna de Ñuñoa, que cuenten con su directorio activo, actualizado y vigente",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Personalidad jurídica y directiva vigentes",
+          "condicion": "Durante todo el proceso del concurso",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "Contar con personalidad jurídica y directiva vigente durante todo el proceso del concurso",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Inscripción en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "condicion": null,
+          "codigo": "registro_19862",
+          "cita_textual": "Estar inscritas en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Cuentas de fondos públicos municipales anteriores rendidas y aprobadas",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Tener rendidas y aprobadas las cuentas de fondos públicos municipales otorgados en años anteriores",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Antigüedad de dos años desde la constitución",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Tener una antigüedad de dos años contados desde su constitución",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Fotocopia del carnet de identidad del representante legal",
+          "condicion": "Vigente",
+          "codigo": null,
+          "cita_textual": "Fotocopia del Carnet de Identidad vigente, del representante legal",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "E-RUT de la organización",
+          "condicion": "Emitido por el SII",
+          "codigo": null,
+          "cita_textual": "E-RUT de la Organización emitido por SII",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de vigencia de la organización",
+          "condicion": "Antigüedad no mayor a 30 días; Registro Civil o Secretaría Municipal",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "(antigüedad no mayor a 30 días) emitido por el Registro Civil o Secretaría Municipal",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de directorio vigente",
+          "condicion": null,
+          "codigo": "vigencia_directiva",
+          "cita_textual": "Certificado de Directorio Vigente",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Fotocopia de la cuenta bancaria de la institución",
+          "condicion": "Plazo extraordinario de 60 días si no tiene cuenta",
+          "codigo": null,
+          "cita_textual": "Fotocopia de la cuenta bancaria a nombre de la institución",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de inscripción en el Registro Central de Colaboradores del Estado (Ley 19.862)",
+          "condicion": null,
+          "codigo": "registro_19862",
+          "cita_textual": "Certificado de inscripción en el Registro Central de Colaboradores del Estado (Ley 19.862)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Anexo 1: Formulario de Proyecto FONDEVE",
+          "condicion": "Completo",
+          "codigo": null,
+          "cita_textual": "Anexo 1: Formulario de Proyecto FONDEVE completo",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Anexo 2: Carta de Aceptación de las Bases",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Anexo 2: Carta de Aceptación de las Bases",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Anexo 3: Compromiso de la directiva",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Anexo 3: Compromiso de la directiva",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "documento": "Documentación técnica y autorizaciones para intervenir Bienes Nacionales de Uso Público (BNUP)",
+          "condicion": "Solo si el proyecto interviene BNUP",
+          "codigo": null,
+          "cita_textual": "las organizaciones deberán adjuntar la documentación técnica y administrativa que acredite la factibilidad de su ejecución",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-05-14",
+          "fecha_fin": "2026-05-29",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "etapa": "evaluacion",
+          "fecha_inicio": "2026-06-05",
+          "fecha_fin": "2026-06-12",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "etapa": "adjudicacion",
+          "fecha_inicio": "2026-06-17",
+          "fecha_fin": "2026-06-18",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        },
+        {
+          "etapa": "rendicion",
+          "fecha_inicio": null,
+          "fecha_fin": "2026-12-31",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-FONDEVE-2026-OK.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "nunoa-corazon-de-barrio-2026",
+      "nombre": "Corazón de Barrio Ñuñoa 2026",
+      "institucion": "Ilustre Municipalidad de Ñuñoa",
+      "comuna": "Ñuñoa",
+      "region": "Metropolitana",
+      "alcance": "comunal",
+      "monto_max": 3000000,
+      "fecha_inicio": "2026-05-14",
+      "fecha_fin": "2026-05-29",
+      "beneficiarios": "Organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en Ñuñoa (juntas de vecinos, comités de seguridad, copropiedades con personalidad jurídica, entre otras); la presentación menciona también fundaciones y corporaciones",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf",
+      "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf",
+      "extraido_en": "2026-12-05T23:37:32",
+      "confianza": 0.8,
+      "requisitos": [
+        {
+          "documento": "Personalidad jurídica y directiva vigentes",
+          "condicion": "Al momento de la postulación",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "Contar con Personalidad Jurídica y Directiva Vigente al momento de la postulación",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Inscripción en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "condicion": null,
+          "codigo": "registro_19862",
+          "cita_textual": "Estar inscrito en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Rendiciones de cuentas al día con la Municipalidad",
+          "condicion": "Fondos de años anteriores",
+          "codigo": null,
+          "cita_textual": "deberán estar al día en rendiciones de cuentas de recursos otorgados por la Municipalidad",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Antigüedad de dos años como organización constituida",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Tener antigüedad de dos años como organización constituida",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Certificado de Directorio Vigente o de Personería del representante legal",
+          "condicion": "Emitido por organismo competente (OBLIGATORIO)",
+          "codigo": "vigencia_directiva",
+          "cita_textual": "Directorio Vigente (para organizaciones comunitarias y/o funcionales) o de Personería del",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Fotocopia del carnet de identidad del representante legal",
+          "condicion": "Vigente, por ambos lados (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Carnet de Identidad vigente del representante legal por ambos lados",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "E-RUT de la organización",
+          "condicion": "Emitido por el SII (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "E-RUT de la Organización emitido por SII",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Certificado de vigencia de la organización",
+          "condicion": "Antigüedad no mayor a 30 días (OBLIGATORIO)",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "Vigencia de la Organización (antigüedad no mayor a 30 días)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Certificado de inscripción en el Registro Ley 19.862",
+          "condicion": "Registro Central de Colaboradores del Estado (OBLIGATORIO)",
+          "codigo": "registro_19862",
+          "cita_textual": "inscripción en el Registro Ley 19.862 (Registro Central de Colaboradores del Estado)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Fotocopia de la cuenta bancaria de la organización",
+          "condicion": "Plazo extraordinario de 60 días corridos desde la adjudicación si no tiene (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Fotocopia de la cuenta bancaria a nombre de la organización",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Anexo 1: Formulario de Proyecto",
+          "condicion": "OBLIGATORIO",
+          "codigo": null,
+          "cita_textual": "Anexo 1: Formulario de Proyecto",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "documento": "Anexo 2: Carta de Compromiso de la directiva",
+          "condicion": "Aceptando bases y ejecución del proyecto, firmada (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Anexo 2: Carta de Compromiso de la directiva (aceptando bases y ejecución del proyecto)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-05-14",
+          "fecha_fin": "2026-05-29",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "etapa": "evaluacion",
+          "fecha_inicio": "2026-06-05",
+          "fecha_fin": "2026-06-12",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "etapa": "adjudicacion",
+          "fecha_inicio": "2026-06-17",
+          "fecha_fin": "2026-06-18",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        },
+        {
+          "etapa": "rendicion",
+          "fecha_inicio": null,
+          "fecha_fin": "2026-12-31",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-CORAZON-DE-BARRIO-2026-0K.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "nunoa-mas-segura-2026",
+      "nombre": "Ñuñoa más Segura 2026",
+      "institucion": "Ilustre Municipalidad de Ñuñoa",
+      "comuna": "Ñuñoa",
+      "region": "Metropolitana",
+      "alcance": "comunal",
+      "monto_max": 3000000,
+      "fecha_inicio": "2026-05-14",
+      "fecha_fin": "2026-05-29",
+      "beneficiarios": "Organizaciones comunitarias funcionales o territoriales con personalidad jurídica vigente y domicilio en Ñuñoa (juntas de vecinos, comités de seguridad, copropiedades con personalidad jurídica, entre otras)",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional"
+      ],
+      "url_bases": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf",
+      "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf",
+      "extraido_en": "2026-12-05T23:37:33",
+      "confianza": 0.8,
+      "requisitos": [
+        {
+          "documento": "Personalidad jurídica y directiva vigentes",
+          "condicion": "Al momento de la postulación",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "Contar con Personalidad Jurídica y Directiva Vigente al momento de la postulación",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Inscripción en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "condicion": null,
+          "codigo": "registro_19862",
+          "cita_textual": "Estar inscrito en el Registro Central de Colaboradores del Estado y Municipalidades (RCEEM)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Rendiciones de cuentas al día con la Municipalidad",
+          "condicion": "Fondos de años anteriores",
+          "codigo": null,
+          "cita_textual": "deberán estar al día en rendiciones de cuentas de recursos otorgados por la Municipalidad",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Antigüedad de dos años como organización constituida",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Tener antigüedad de dos años como organización constituida",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de Directorio Vigente o de Personería del representante legal",
+          "condicion": "Emitido por organismo competente (OBLIGATORIO)",
+          "codigo": "vigencia_directiva",
+          "cita_textual": "Directorio Vigente (para organizaciones comunitarias y/o funcionales) o de Personería del",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Fotocopia del carnet de identidad del representante legal",
+          "condicion": "Vigente, por ambos lados (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Carnet de Identidad vigente del representante legal por ambos lados",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "E-RUT de la organización",
+          "condicion": "Emitido por el SII (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "E-RUT de la Organización emitido por SII",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de vigencia de la organización",
+          "condicion": "Antigüedad no mayor a 30 días (OBLIGATORIO)",
+          "codigo": "personalidad_juridica",
+          "cita_textual": "Vigencia de la Organización (antigüedad no mayor a 30 días)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Certificado de inscripción en el Registro Ley 19.862",
+          "condicion": "Registro Central de Colaboradores del Estado (OBLIGATORIO)",
+          "codigo": "registro_19862",
+          "cita_textual": "inscripción en el Registro Ley 19.862 (Registro Central de Colaboradores del Estado)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Fotocopia de la cuenta bancaria de la organización",
+          "condicion": "Plazo extraordinario de 60 días corridos desde la adjudicación si no tiene (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Fotocopia de la cuenta bancaria a nombre de la organización",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Anexo 1: Formulario de Proyecto",
+          "condicion": "OBLIGATORIO",
+          "codigo": null,
+          "cita_textual": "Anexo 1: Formulario de Proyecto",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Anexo 2: Carta de Compromiso de la directiva",
+          "condicion": "Aceptando bases y ejecución del proyecto, firmada (OBLIGATORIO)",
+          "codigo": null,
+          "cita_textual": "Anexo 2: Carta de Compromiso de la directiva (aceptando bases y ejecución del proyecto)",
+          "pagina": 3,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "documento": "Permiso de obra menor (o similar) para instalaciones permanentes en espacio público",
+          "condicion": "Solo si el proyecto deja una instalación permanente",
+          "codigo": null,
+          "cita_textual": "debe adjuntar al momento de postular el permiso de obra menor y/o similar que corresponda",
+          "pagina": 2,
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-05-14",
+          "fecha_fin": "2026-05-29",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "etapa": "evaluacion",
+          "fecha_inicio": "2026-06-05",
+          "fecha_fin": "2026-06-12",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "etapa": "adjudicacion",
+          "fecha_inicio": "2026-06-17",
+          "fecha_fin": "2026-06-18",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        },
+        {
+          "etapa": "rendicion",
+          "fecha_inicio": null,
+          "fecha_fin": "2026-12-31",
+          "fuente_url": "https://www.nunoa.cl/app/uploads/2026/05/BASES-NUNOA-MAS-SEGURA-2026-OK.pdf"
+        }
+      ]
+    }
+  ],
   "adjudicaciones": [
     {
       "fondo_slug": null,

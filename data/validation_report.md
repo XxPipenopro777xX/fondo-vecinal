@@ -1,13 +1,13 @@
 # Reporte de validación de data/clean
 
-Generado: 2026-12-05T22:35:04
+Generado: 2026-12-05T23:39:33
 
 | Archivo | Válido | Fondos | Requisitos | Hitos | Adjudicaciones |
 |---|---|---|---|---|---|
 | fondosgob.json | sí | 9 | 12 | 10 | 0 |
 | lapintana.json | sí | 1 | 0 | 0 | 0 |
 | munistgo.json | sí | 8 | 96 | 48 | 501 |
-| nunoa.json | sí | 0 | 0 | 0 | 258 |
+| nunoa.json | sí | 3 | 40 | 12 | 258 |
 | santander.json | sí | 1 | 0 | 1 | 0 |
 
 ## fondosgob.json
@@ -79,13 +79,20 @@ Generado: 2026-12-05T22:35:04
 
 ## nunoa.json
 
-- Fondos: 0, requisitos: 0, hitos: 0, adjudicaciones: 258
+- Fondos: 3, requisitos: 40, hitos: 12, adjudicaciones: 258
 
 **Campos faltantes en fondos:**
-- (sin registros)
+- `monto_max`: 0/3 faltan
+- `fecha_inicio`: 0/3 faltan
+- `fecha_fin`: 0/3 faltan
+- `beneficiarios`: 0/3 faltan
+- `tipos_org`: 0/3 faltan
+- `url_bases`: 0/3 faltan
 
 **Campos faltantes en requisitos:**
-- (sin registros)
+- `cita_textual`: 0/40 faltan
+- `pagina`: 0/40 faltan
+- `codigo`: 24/40 faltan
 
 **Fondos que NO se mostrarán (sin fuente_url):**
 - ninguno

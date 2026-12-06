@@ -2,7 +2,7 @@
 
 Contratos:
   GET  /health
-  GET  /config                           -> {fecha_simulada, comunas_mapa}
+  GET  /config                           -> {fecha_simulada, fecha_real, comunas}
   GET  /organizaciones                   -> [Organizacion]
   GET  /fondos?comuna=&abiertos=&fecha_referencia=
   GET  /fondos/{id}                      -> Fondo + requisitos + hitos
@@ -25,22 +25,15 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlmodel import Session, func, select
 
 from .db import get_session, init_db
-from .match import evaluar, ordenar
+from .match import COMUNAS, comuna_canonica, evaluar, ordenar
 from .models import Adjudicacion, Fondo, Hito, Organizacion, Requisito
 
 # Fecha simulada para la demo (dentro de la postulación de Santiago 2026: 16-03 a 10-04).
 FECHA_SIMULADA = date(2026, 3, 20)
-
-# Centroides aproximados por comuna: las nóminas no traen direcciones (ver data/issues.md).
-CENTROIDES = {
-    "Santiago": (-33.4489, -70.6693),
-    "Ñuñoa": (-33.4569, -70.5975),
-    "La Pintana": (-33.5833, -70.6333),
-}
 
 # Consulta de dictámenes por ley (reusa la consulta ya cacheada para 19.418).
 QUERY_DICTAMENES = {"19418": "juntas de vecinos fondos concursables subvención"}
@@ -109,7 +102,7 @@ def config() -> dict:
     return {
         "fecha_simulada": FECHA_SIMULADA.isoformat(),
         "fecha_real": date.today().isoformat(),
-        "comunas_mapa": {k: {"lat": v[0], "lon": v[1]} for k, v in CENTROIDES.items()},
+        "comunas": list(COMUNAS),
     }
 
 
@@ -126,6 +119,14 @@ class OrganizacionIn(BaseModel):
     fecha_vigencia_directiva: Optional[date] = None
     inscrita_19862: bool = False
     inscrita_registro_municipal: bool = False
+
+    @field_validator("comuna")
+    @classmethod
+    def _comuna_habilitada(cls, v: str) -> str:
+        c = comuna_canonica(v)
+        if c is None:
+            raise ValueError(f"Comuna no habilitada. Opciones: {', '.join(COMUNAS)}")
+        return c
 
 
 @app.get("/organizaciones")
@@ -201,6 +202,16 @@ class MatchIn(BaseModel):
     inscrita_19862: Optional[bool] = None
     inscrita_registro_municipal: Optional[bool] = None
 
+    @field_validator("comuna")
+    @classmethod
+    def _comuna_habilitada(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return v
+        c = comuna_canonica(v)
+        if c is None:
+            raise ValueError(f"Comuna no habilitada. Opciones: {', '.join(COMUNAS)}")
+        return c
+
 
 @app.post("/match")
 def match(body: MatchIn, session: Session = Depends(get_session)) -> dict:
@@ -232,6 +243,7 @@ def match(body: MatchIn, session: Session = Depends(get_session)) -> dict:
             "bloqueos": r.bloqueos,
             "por_verificar": r.por_verificar,
             "dias_para_cierre": r.dias_para_cierre,
+            "estado_postulacion": r.estado_postulacion,
         })
     return {
         "organizacion": {"id": org.id, "nombre": org.nombre, "ficticia": org.ficticia},
@@ -354,16 +366,10 @@ def adjudicaciones(comuna: Optional[str] = None, adjudicado: Optional[bool] = No
         s["monto_total"] += a.monto or 0
         if a.anio:
             s["anios"].add(a.anio)
-    features = []
-    for s in resumen.values():
-        s["anios"] = sorted(s["anios"])
-        c = CENTROIDES.get(s["comuna"])
-        if c:
-            features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [c[1], c[0]]},
-                             "properties": {**s, "nivel": "comuna"}})
+    for s_ in resumen.values():
+        s_["anios"] = sorted(s_["anios"])
     return {
         "resumen": list(resumen.values()),
-        "geojson": {"type": "FeatureCollection", "features": features},
         "total": len(filas),
         "filas": [a.model_dump() for a in filas[:limit]],
     }

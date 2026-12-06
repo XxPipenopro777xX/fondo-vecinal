@@ -5,7 +5,7 @@ export type Etapa = 'postulacion' | 'subsanacion' | 'evaluacion' | 'adjudicacion
 export interface Config {
   fecha_simulada: string
   fecha_real: string
-  comunas_mapa: Record<string, { lat: number; lon: number }>
+  comunas: string[] // comunas habilitadas
 }
 
 export interface Organizacion {
@@ -78,6 +78,8 @@ export interface FondoDetalle extends Fondo {
   hitos: Hito[]
 }
 
+export type EstadoPostulacion = 'abierta' | 'proxima' | 'cerrada' | 'sin_fecha'
+
 export interface ResultadoMatch {
   fondo: Pick<Fondo, 'id' | 'nombre' | 'institucion' | 'comuna' | 'alcance' | 'monto_max' |
     'fecha_inicio' | 'fecha_fin' | 'confianza' | 'fuente_url'>
@@ -86,6 +88,7 @@ export interface ResultadoMatch {
   bloqueos: string[]
   por_verificar: string[]
   dias_para_cierre: number | null
+  estado_postulacion: EstadoPostulacion
 }
 
 export interface MatchResponse {
@@ -181,7 +184,6 @@ export interface ResumenComuna {
 
 export interface AdjudicacionesResponse {
   resumen: ResumenComuna[]
-  geojson: GeoJSON.FeatureCollection<GeoJSON.Point, ResumenComuna & { nivel: 'comuna' }>
   total: number
   filas: Adjudicacion[]
 }
