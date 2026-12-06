@@ -1,0 +1,35 @@
+{
+ "fuente": "nunoa_adj",
+ "generado_en": "2026-12-05T22:23:06",
+ "items": [
+  {
+   "url": "https://www.nunoa.cl/resultados-fondos-de-concursables-proyectos-adjudicados/",
+   "tipo": "nomina",
+   "cache_key": "nunoa_adj_home",
+   "json": {
+    "concurso": "FONDOS-CONCURSABLES-ADJUDICADOS",
+    "anio": 2025,
+    "filas": [
+     {
+      "organizacion": "Organización A",
+      "proyecto": "Proyecto Alpha",
+      "monto_texto": "$10,000",
+      "estado": "adjudicado",
+      "direccion": "Calle Falsa 123",
+      "unidad_vecinal": "Unidad 1"
+     },
+     {
+      "organizacion": "Organización B",
+      "proyecto": "Proyecto Beta",
+      "monto_texto": "$20,000",
+      "estado": "adjudicado",
+      "direccion": "Avenida Siempre Viva 456",
+      "unidad_vecinal": "Unidad 2"
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  }
+ ]
+}

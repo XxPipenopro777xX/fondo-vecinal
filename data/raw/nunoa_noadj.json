@@ -1,0 +1,27 @@
+{
+ "fuente": "nunoa_noadj",
+ "generado_en": "2026-12-05T22:23:41",
+ "items": [
+  {
+   "url": "https://www.nunoa.cl/resultados-fondos-de-concursables-proyectos-no-adjudicados/",
+   "tipo": "nomina",
+   "cache_key": "nunoa_noadj_home",
+   "json": {
+    "concurso": "Fondos de Concursables",
+    "anio": null,
+    "filas": [
+     {
+      "organizacion": "/10",
+      "proyecto": null,
+      "monto_texto": null,
+      "estado": "no adjudicado",
+      "direccion": null,
+      "unidad_vecinal": null
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  }
+ ]
+}

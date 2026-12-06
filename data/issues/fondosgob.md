@@ -1,0 +1,4 @@
+- 'Fondo Nacional de Desarrollo Regional - FNDR 8% Comunitario' figura abierto pero fecha_fin_texto=23/05/2025 ya pasó; verificar estado
+- 'CONCURSO DE VINCULACIÓN CON LA COMUNIDAD 8% PARA GRANDES EVENTOS GOBIERNO REGIONAL DE ANTOFAGASTA AÑO 2026' figura abierto pero fecha_fin_texto=06/03/2026 ya pasó; verificar estado
+- 'FONDO DE FORTALECIMIENTO DE ORGANIZACIONES DE INTERÉS PÚBLICO (FFOIP)' figura abierto pero fecha_fin_texto=24/04/2026 ya pasó; verificar estado
+- 'SUBVENCIÓN MUNICIPAL PUDAHUEL 2026' figura abierto pero fecha_fin_texto=28/04/2026 ya pasó; verificar estado

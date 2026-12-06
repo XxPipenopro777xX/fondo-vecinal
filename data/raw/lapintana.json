@@ -1,0 +1,14 @@
+{
+ "fuente": "lapintana",
+ "generado_en": "2026-12-05T22:24:40",
+ "items": [
+  {
+   "url": "https://pmv.dideco.cl/Bases-Fondo-PMV-2026-Con-Todas-Las-Organizaciones.pdf",
+   "tipo": "bases",
+   "cache_key": "lapintana_bases",
+   "json": null,
+   "error": "InternalServerError: Internal Server Error: Failed to scrape. The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support. - No additional error details provided.",
+   "tiene_markdown": false
+  }
+ ]
+}

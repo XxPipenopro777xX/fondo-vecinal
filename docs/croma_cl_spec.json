@@ -1,0 +1,271 @@
+{
+ "/cl/leychile/norms-search/v1": {
+  "request": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "query": {
+     "type": "string",
+     "maxLength": 300,
+     "default": "",
+     "description": "Optional words in Spanish matched against the norm's name, number, title, common names, subjects and summary, e.g. `protección de datos personales` or `código del trabajo`. Every word must appear; accents and plurals are folded. To search inside the text of the articles, use the articles search."
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "",
+      "ley",
+      "codigo",
+      "dfl",
+      "dl",
+      "auto_acordado",
+      "tratado",
+      "decreto"
+     ],
+     "default": "",
+     "description": "Optional kind of norm: `ley`, `codigo`, `dfl` (decreto con fuerza de ley), `dl` (decreto ley), `auto_acordado`, `tratado` or `decreto` (decretos supremos)."
+    },
+    "number": {
+     "type": "string",
+     "maxLength": 30,
+     "default": "",
+     "description": "Optional number of the norm as BCN lists it, e.g. `21450` for Ley 21.450. Dots and spaces are ignored. Add `type` to name one norm."
+    },
+    "year": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2100,
+     "default": 0,
+     "description": "Optional year the norm was published (or promulgated, for the few norms without a publication date). 0 searches every year."
+    },
+    "from_date": {
+     "type": "string",
+     "format": "date",
+     "default": "",
+     "description": "Optional date filter in yyyy-mm-dd format."
+    },
+    "to_date": {
+     "type": "string",
+     "format": "date",
+     "default": "",
+     "description": "Optional date filter in yyyy-mm-dd format."
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "",
+      "in_force",
+      "repealed"
+     ],
+     "default": "",
+     "description": "Optional status: `in_force` for norms not repealed, `repealed` for repealed (derogadas) ones."
+    },
+    "modified_by": {
+     "type": "string",
+     "maxLength": 20,
+     "default": "",
+     "description": "Optional `norm_id` of a modifying norm, e.g. `1219906`: only the norms whose version history lists it among the norms that modified them."
+    },
+    "page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000,
+     "default": 1,
+     "description": "1-based page number for paginated results."
+    },
+    "per_page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50,
+     "default": 20,
+     "description": "Results per page (1-50)."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "/cl/leychile/norm/v1": {
+  "request": {
+   "type": "object",
+   "required": [
+    "norm_id"
+   ],
+   "properties": {
+    "norm_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300,
+     "description": "The norm's `norm_id` from a search result, e.g. `1176603`. Its `official_url`, or its kind and number (`Ley 21450`, `DFL 1`, `Decreto 100`), work too; a kind and number shared by several norms answers the most recent."
+    },
+    "offset": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100000,
+     "default": 0,
+     "description": "Position of the first part of the text to return (0 is the heading). Pass the previous response's `next_offset` to read on."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 500,
+     "default": 100,
+     "description": "How many parts of the text (headings, articles, transitory provisions) to return (1-500)."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "/cl/leychile/articles-search/v1": {
+  "request": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "query": {
+     "type": "string",
+     "maxLength": 300,
+     "default": "",
+     "description": "Optional words in Spanish matched against the text and heading of every article, e.g. `indemnización por años de servicio`. Every word must appear; accents and plurals are folded."
+    },
+    "norm_id": {
+     "type": "string",
+     "maxLength": 20,
+     "default": "",
+     "description": "Optional `norm_id`, e.g. `207436`: only the articles of that norm."
+    },
+    "page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000,
+     "default": 1,
+     "description": "1-based page number for paginated results."
+    },
+    "per_page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50,
+     "default": 20,
+     "description": "Results per page (1-50)."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "/cl/contraloria-cl/dictamenes-search/v1": {
+  "request": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "query": {
+     "type": "string",
+     "maxLength": 300,
+     "default": "",
+     "description": "Optional words matched against the dictamen's number, subject, descriptors, legal sources and full text, e.g. `pensión de retiro` or `ley 18.834 feriado`. Every word must appear; plural and singular match each other."
+    },
+    "number": {
+     "type": "string",
+     "maxLength": 20,
+     "default": "",
+     "description": "Optional dictamen number, with its letter prefix when it has one, e.g. `428`, `E152884`, `OF197180`. Leading zeros, spaces and dots are ignored. Numbers restart every year: add `year` to name one dictamen."
+    },
+    "year": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2100,
+     "default": 0,
+     "description": "Optional year of the dictamen. 0 searches every year."
+    },
+    "from_date": {
+     "type": "string",
+     "format": "date",
+     "default": "",
+     "description": "Optional date filter in yyyy-mm-dd format."
+    },
+    "to_date": {
+     "type": "string",
+     "format": "date",
+     "default": "",
+     "description": "Optional date filter in yyyy-mm-dd format."
+    },
+    "criterion": {
+     "type": "string",
+     "enum": [
+      "",
+      "generates",
+      "applies"
+     ],
+     "default": "",
+     "description": "Optional criterion: `generates` for dictámenes that set new jurisprudence (Genera Jurisprudencia), `applies` for those that apply existing jurisprudence (Aplica Jurisprudencia)."
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "",
+      "new",
+      "applied",
+      "reconsidered",
+      "partially_reconsidered",
+      "clarified",
+      "altered",
+      "confirmed",
+      "complemented",
+      "reactivated"
+     ],
+     "default": "",
+     "description": "Optional status flag the dictamen carries today: `new`, `applied`, `reconsidered`, `partially_reconsidered`, `clarified`, `altered`, `confirmed`, `complemented` or `reactivated`. `reconsidered` finds dictámenes whose criterion a later one set aside."
+    },
+    "references": {
+     "type": "string",
+     "maxLength": 300,
+     "default": "",
+     "description": "Optional dictamen `id`, e.g. `022127N09`: only the dictámenes that act on it (apply, reconsider, clarify, complement...)."
+    },
+    "page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000,
+     "default": 1,
+     "description": "1-based page number for paginated results."
+    },
+    "per_page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50,
+     "default": 20,
+     "description": "Results per page (1-50)."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "/cl/contraloria-cl/dictamen/v1": {
+  "request": {
+   "type": "object",
+   "required": [
+    "dictamen_id"
+   ],
+   "properties": {
+    "dictamen_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300,
+     "description": "The dictamen's `id` from a search result, e.g. `E152884N21`. Its `official_url`, or its number and year as the Contraloría cites it (`E152884/2021`), work too."
+    },
+    "offset": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10000000,
+     "default": 0,
+     "description": "First character of the range to return. Pass the previous response's `next_offset` to continue reading."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 1000000,
+     "default": 200000,
+     "description": "Maximum characters to return (1000-1000000)."
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

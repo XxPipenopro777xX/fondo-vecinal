@@ -1,0 +1,22 @@
+# Issues de normalize.py
+
+- munistgo: tipos_org de FONSEVE y de los fondos temáticos = lista general (las bases no restringen destinatarios salvo FONDEVE -> junta_vecinos); es una inferencia.
+- munistgo: el calendario p.8 tiene una inconsistencia ('Aprobación del Concejo' 18 de mayo a 02 de mayo): se omitió esa etapa. Las fechas del calendario son 'referenciales' según el PDF.
+- munistgo: hito rendicion solo con fecha_fin (15-12-2026, p.37); las bases no dan inicio explícito.
+- munistgo nómina: 502 filas parseadas; 0 omitidas por RUT de persona natural (<50.000.000). La nómina trae RUT, que permite distinguir personas (RUT<50M) de personas jurídicas; ninguna fila restante es persona natural.
+- munistgo nómina: 176 filas vienen en una sola línea de texto, sin poder separar organización de proyecto; en esas `organizacion` contiene organización+proyecto y `proyecto`=None.
+- munistgo nómina: 240 montos truncados por el PDF (p. ej. '$960,00') -> monto=None (no se asume el valor real).
+- munistgo nómina: el PDF no indica el tipo de fondo por fila -> fondo_nombre=None. No trae direcciones: el mapa será a nivel de comuna (lat/lon=None). RUT descartados.
+- nunoa (adjudicados): 86 filas; 12 filas FONDEVE omitidas (organización y proyecto vienen pegados sin separador); 0 líneas no reconocidas/omitidas. anio=2025 tomado de la URL del PDF (/2025/), el texto no lo indica. 'proyecto' = lineamiento (el PDF no lista nombre de proyecto ni monto).
+- nunoa (no adjudicados): 174 filas; 19 filas FONDEVE omitidas (organización y proyecto vienen pegados sin separador); 0 líneas no reconocidas/omitidas. anio=2025 tomado de la URL del PDF (/2025/), el texto no lo indica. 'proyecto' = lineamiento (el PDF no lista nombre de proyecto ni monto).
+- nunoa: sin direcciones, RUT ni montos en las nóminas; mapa a nivel de comuna. Se revisaron manualmente los nombres cortos sin palabra de organización: todos son organizaciones (p. ej. 'Teatro La Raíz'), ninguna fila omitida por persona natural.
+- lapintana: PDF escaneado sin texto (OCR no hecho) -> fondo mínimo, confianza 0.1, sin requisitos, fechas ni monto.
+- fondosgob «FONDO DE FORTALECIMIENTO DE ORGANIZACION»: cita de requisito descartada (no está en el markdown cacheado): «Aquellas organizaciones que no poseen la calidad de interés público, deben solic»
+- fondosgob: solo 9 fondos en los listados extraídos (Firecrawl devolvió una muestra de cada categoría); requisitos solo para FFOIP y Subvención Pudahuel (items 'bases'). Sin 'pagina' (web).
+- fondosgob: monto_max = mayor monto citado en el texto ('Entre $X y $Y' -> Y); 'No aplica'/'-' -> None.
+- santander: cita de requisito descartada (no está en el markdown cacheado): «Los postulantes deberán presentar un documento de identificación de la organizac»
+- santander: cita de requisito descartada (no está en el markdown cacheado): «Los estatutos de la organización deben estar vigentes y debidamente inscritos.»
+- santander: cita de requisito descartada (no está en el markdown cacheado): «Es necesario presentar un informe que detalle las actividades recientes ejecutad»
+- santander: fechas sin año ('miércoles 06 de mayo'): año 2026 tomado del nombre del fondo (inferido, -0.2).
+- santander: item santander_bases_1 ignorado (placeholders 'Copia la frase exacta...'). El markdown de santander_bases_1_pdf es solo el visor PDF.js (sin texto de bases), por lo que ninguna cita de requisito verifica -> 0 requisitos. Sin monto_max publicado.
+- santander: tipos_org tomado de la lista 'entre ellas...' del markdown (juntas de vecinos, clubes de adulto mayor/deportivos, centros culturales, fundaciones/corporaciones).

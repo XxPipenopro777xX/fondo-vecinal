@@ -1,0 +1,1 @@
+- bases https://banco.santander.cl/informacion/resultados-de-concursos/archivos/bases-fondos-concursables-2026 sin contenido real (1418 chars, placeholder=True); reintento con parsers=pdf

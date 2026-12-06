@@ -1,0 +1,151 @@
+{
+ "fuente": "santander",
+ "generado_en": "2026-12-06T01:21:42.053039+00:00",
+ "items": [
+  {
+   "url": "https://banco.santander.cl/nuestro-banco/sostenibilidad/fondos-concursables",
+   "tipo": "listado",
+   "cache_key": "santander_home",
+   "json": {
+    "fondos": [
+     {
+      "nombre": "Fondos Concursables Santander 2026",
+      "institucion": "Banco Santander",
+      "estado": "abierto",
+      "categoria": "Bienestar Financiero y Bienestar Social",
+      "monto_max_texto": null,
+      "fecha_inicio_texto": "Miércoles 08 de abril",
+      "fecha_fin_texto": "miércoles 06 de mayo",
+      "beneficiarios": "Organizaciones sociales y comunitarias de derecho privado que tengan al menos un año de vigencia y trabajen con población en situación de vulnerabilidad.",
+      "url_detalle": "https://app.santanderx.com/calls/fondos-concursables-santander-2026",
+      "url_bases": "https://banco.santander.cl/informacion/resultados-de-concursos/archivos/bases-fondos-concursables-2026"
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://banco.santander.cl/informacion/resultados-de-concursos/archivos/bases-fondos-concursables-2026",
+   "tipo": "bases",
+   "cache_key": "santander_bases_1",
+   "json": {
+    "nombre": "Fondos Concursables 2026",
+    "institucion": null,
+    "comuna": null,
+    "anio": 2026,
+    "monto_max_texto": null,
+    "beneficiarios": null,
+    "requisitos": [
+     {
+      "documento": "Requisito de admisibilidad",
+      "condicion": null,
+      "cita_textual": "Copia la frase exacta de los documentos aquí.",
+      "pagina": null
+     }
+    ],
+    "hitos": [
+     {
+      "etapa": "Postulación",
+      "fecha_inicio_texto": "7 Abr, 2026",
+      "fecha_fin_texto": null,
+      "cita_textual": "Copia la frase exacta del documento aquí."
+     },
+     {
+      "etapa": "Subsanación/Admisibilidad",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": "Copia la frase exacta del documento aquí."
+     },
+     {
+      "etapa": "Evaluación",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": "Copia la frase exacta del documento aquí."
+     },
+     {
+      "etapa": "Adjudicación",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": "Copia la frase exacta del documento aquí."
+     },
+     {
+      "etapa": "Rendición",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": "Copia la frase exacta del documento aquí."
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://banco.santander.cl/informacion/resultados-de-concursos/archivos/bases-fondos-concursables-2026",
+   "tipo": "bases",
+   "cache_key": "santander_bases_1_pdf",
+   "json": {
+    "nombre": "Bases Fondos Concursables 2026",
+    "institucion": "Santander",
+    "comuna": null,
+    "anio": 2026,
+    "monto_max_texto": null,
+    "beneficiarios": "organizaciones comunitarias",
+    "requisitos": [
+     {
+      "documento": "Documento de identificación de la organización",
+      "condicion": null,
+      "cita_textual": "Los postulantes deberán presentar un documento de identificación de la organización.",
+      "pagina": null
+     },
+     {
+      "documento": "Estatutos de la organización",
+      "condicion": "vigentes",
+      "cita_textual": "Los estatutos de la organización deben estar vigentes y debidamente inscritos.",
+      "pagina": null
+     },
+     {
+      "documento": "Informe de actividad reciente",
+      "condicion": null,
+      "cita_textual": "Es necesario presentar un informe que detalle las actividades recientes ejecutadas por la organización.",
+      "pagina": null
+     }
+    ],
+    "hitos": [
+     {
+      "etapa": "Postulación",
+      "fecha_inicio_texto": "7 Abr, 2026",
+      "fecha_fin_texto": null,
+      "cita_textual": "La etapa de postulación comienza el 7 de abril de 2026."
+     },
+     {
+      "etapa": "Subsanación",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": null
+     },
+     {
+      "etapa": "Evaluación",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": null
+     },
+     {
+      "etapa": "Adjudicación",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": null
+     },
+     {
+      "etapa": "Rendición",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": null,
+      "cita_textual": null
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+  "fuente": "fondosgob",
+  "fondos": [
+    {
+      "slug": "fondosgob-fondo-nacional-de-desarrollo-regional-fndr-8-comunitario",
+      "nombre": "Fondo Nacional de Desarrollo Regional - FNDR 8% Comunitario",
+      "institucion": "Gobierno Regional de O´higgins",
+      "comuna": null,
+      "region": "O´higgins",
+      "alcance": "regional",
+      "monto_max": 25000000,
+      "fecha_inicio": "2025-04-25",
+      "fecha_fin": "2025-05-23",
+      "beneficiarios": "Persona Jurídica",
+      "tipos_org": [
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/goreohiggins/fndr8-comunitario2025/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2025-04-25",
+          "fecha_fin": "2025-05-23",
+          "fuente_url": "https://fondos.gob.cl/ficha/goreohiggins/fndr8-comunitario2025/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-concurso-de-vinculacion-con-la-comunidad-8-para-grandes-eventos-gobier",
+      "nombre": "CONCURSO DE VINCULACIÓN CON LA COMUNIDAD 8% PARA GRANDES EVENTOS GOBIERNO REGIONAL DE ANTOFAGASTA AÑO 2026",
+      "institucion": "Gobierno Regional de Antofagasta",
+      "comuna": null,
+      "region": "Antofagasta",
+      "alcance": "regional",
+      "monto_max": 100000000,
+      "fecha_inicio": "2026-02-16",
+      "fecha_fin": "2026-03-06",
+      "beneficiarios": "Persona Jurídica",
+      "tipos_org": [
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/goreantofagasta/grandeseventos/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-02-16",
+          "fecha_fin": "2026-03-06",
+          "fuente_url": "https://fondos.gob.cl/ficha/goreantofagasta/grandeseventos/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-fondo-de-fortalecimiento-de-organizaciones-de-interes-publico-ffoip",
+      "nombre": "FONDO DE FORTALECIMIENTO DE ORGANIZACIONES DE INTERÉS PÚBLICO (FFOIP)",
+      "institucion": "Ministerio Secretaría General de Gobierno",
+      "comuna": null,
+      "region": null,
+      "alcance": "nacional",
+      "monto_max": 10000000,
+      "fecha_inicio": "2026-03-02",
+      "fecha_fin": "2026-04-24",
+      "beneficiarios": "Organizaciones de interés público, especialmente las que poseen la calidad de interés público y están inscritas en el COIP.",
+      "tipos_org": [
+        "otra_osc"
+      ],
+      "url_bases": "https://fondodefortalecimiento.gob.cl/",
+      "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [
+        {
+          "documento": "Inhabilidad",
+          "condicion": "No estar sujeto a ninguna inhabilidad de las señaladas en el punto 3.2 de las presentes Bases.",
+          "codigo": null,
+          "cita_textual": "No estar sujeto a ninguna inhabilidad de las señaladas en el punto 3.2 de las presentes Bases.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Multiplicidad Postulación",
+          "condicion": "Postula con un proyecto -independiente de la modalidad- en el Concurso 2026.",
+          "codigo": null,
+          "cita_textual": "Postula con un proyecto -independiente de la modalidad- en el Concurso 2026.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Montos/Modalidad",
+          "condicion": "Postulación correcta en la comuna o región seleccionada, acreditando que el proyecto sea local/regional o nacional.",
+          "codigo": null,
+          "cita_textual": "Postulación correcta en la comuna o región seleccionada, acreditando que el proyecto sea local/regional o nacional.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Registro Colaboradores del Estado",
+          "condicion": "Contar con inscripción en el Registro Central de Personas Jurídicas Receptoras de Fondos Públicos.",
+          "codigo": "registro_19862",
+          "cita_textual": "La organización postulante deberá contar con inscripción en el Registro Central...",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Multiplicidad Coordinador/a y/o Profesionales",
+          "condicion": "La persona coordinadora podrá figurar en un máximo de un proyecto.",
+          "codigo": null,
+          "cita_textual": "La persona coordinadora o cualquier otra que realice funciones en el equipo de trabajo podrá figurar en un máximo de un (1) proyecto a nivel nacional remuneradamente.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Restricción de Honorarios",
+          "condicion": "El Proyecto no destina más del 50% de los recursos postulados en la categoría de Honorarios, a personas de la Directiva.",
+          "codigo": null,
+          "cita_textual": "El Proyecto no destina más del 50% de los recursos postulados en la categoría de Honorarios, a personas de la Directiva.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        },
+        {
+          "documento": "Antigüedad",
+          "condicion": "Todas las organizaciones deberán tener una antigüedad mínima de 2 años.",
+          "codigo": null,
+          "cita_textual": "Todas las organizaciones, deberán tener una antigüedad mínima de 2 años al momento de presentar su postulación.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-03-02",
+          "fecha_fin": "2026-04-24",
+          "fuente_url": "https://fondos.gob.cl/ficha/segegob/ffoip/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-subvencion-municipal-pudahuel-2026",
+      "nombre": "SUBVENCIÓN MUNICIPAL PUDAHUEL 2026",
+      "institucion": "I. Municipalidad de Pudahuel",
+      "comuna": "Pudahuel",
+      "region": "Metropolitana",
+      "alcance": "comunal",
+      "monto_max": 4000000,
+      "fecha_inicio": "2026-03-15",
+      "fecha_fin": "2026-04-28",
+      "beneficiarios": "Organizaciones Funcionales, Territoriales y Personalidades Jurídicas sin Fines de Lucro, de la comuna de Pudahuel.",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": "https://www.mpudahuel.cl/proceso-subvencion-municipal-2026",
+      "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [
+        {
+          "documento": "Inhabilidades",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Tener rendición pendiente de la organización o algún integrante de la directiva (titular o suplente).",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        },
+        {
+          "documento": "Inhabilidades",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Haber postulado el año 2025.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        },
+        {
+          "documento": "Inhabilidades",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Parentesco entre la directiva (titular o suplente).",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        },
+        {
+          "documento": "Indicaciones sobre la Postulación según Ordenanza",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "Los miembros de la directiva de una organización sólo podrán postular a una subvención municipal por cada proceso anual.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        },
+        {
+          "documento": "Indicaciones sobre la Postulación según Ordenanza",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": "En el caso de que miembros de una directiva pertenezcan a dos o más organizaciones comunitarias y postulen, en representación de cada una de ellas, a subvenciones municipales, se preferirá aquella postulación que haya sido presentada primero, rechazándose las demás.",
+          "pagina": null,
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-03-15",
+          "fecha_fin": "2026-04-28",
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        },
+        {
+          "etapa": "adjudicacion",
+          "fecha_inicio": null,
+          "fecha_fin": "2026-08-24",
+          "fuente_url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-programa-mejoramiento-de-barrios",
+      "nombre": "PROGRAMA MEJORAMIENTO DE BARRIOS",
+      "institucion": "Subsecretaría De Desarrollo Regional y Administrativo - SUBDERE",
+      "comuna": null,
+      "region": null,
+      "alcance": "nacional",
+      "monto_max": null,
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2024-12-31",
+      "beneficiarios": "Organizaciones",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/subdere/pmb/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.6,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2024-01-01",
+          "fecha_fin": "2024-12-31",
+          "fuente_url": "https://fondos.gob.cl/ficha/subdere/pmb/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-fondo-de-acceso-a-la-energia-fae",
+      "nombre": "FONDO DE ACCESO A LA ENERGÍA (FAE)",
+      "institucion": "Subsecretaria de Energía - SUBDE",
+      "comuna": null,
+      "region": null,
+      "alcance": "nacional",
+      "monto_max": null,
+      "fecha_inicio": "2024-06-10",
+      "fecha_fin": "2024-08-04",
+      "beneficiarios": "Organizaciones",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/subde/fae2024/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.6,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2024-06-10",
+          "fecha_fin": "2024-08-04",
+          "fuente_url": "https://fondos.gob.cl/ficha/subde/fae2024/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-fndr-linea-seguridad-ciudadana-y-proteccion-civil",
+      "nombre": "FNDR - Línea Seguridad Ciudadana y Protección Civil",
+      "institucion": "Gobierno Regional de Los Lagos",
+      "comuna": null,
+      "region": "Los Lagos",
+      "alcance": "regional",
+      "monto_max": 15000000,
+      "fecha_inicio": "2026-01-14",
+      "fecha_fin": "2026-03-11",
+      "beneficiarios": "Organizaciones",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/goreloslagos/seguridad-civil/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-01-14",
+          "fecha_fin": "2026-03-11",
+          "fuente_url": "https://fondos.gob.cl/ficha/goreloslagos/seguridad-civil/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-fondo-nacional-de-desarrollo-regional-8-2026-concurso-seguridad-ciudad",
+      "nombre": "FONDO NACIONAL DE DESARROLLO REGIONAL 8% 2026 CONCURSO SEGURIDAD CIUDADANA",
+      "institucion": "Gobierno Regional de Tarapacá",
+      "comuna": null,
+      "region": "Tarapacá",
+      "alcance": "regional",
+      "monto_max": 30000000,
+      "fecha_inicio": "2026-03-06",
+      "fecha_fin": "2026-03-31",
+      "beneficiarios": "Organizaciones",
+      "tipos_org": [
+        "junta_vecinos",
+        "organizacion_funcional",
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/goretarapaca/fndr-seguridad-ciudadana/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-03-06",
+          "fecha_fin": "2026-03-31",
+          "fuente_url": "https://fondos.gob.cl/ficha/goretarapaca/fndr-seguridad-ciudadana/"
+        }
+      ]
+    },
+    {
+      "slug": "fondosgob-fndr-8-region-de-o-higgins-establecimientos-educacionales-2026-entidad",
+      "nombre": "FNDR 8% Región de O'Higgins - Establecimientos educacionales 2026 / Entidades Públicas y Privadas",
+      "institucion": "Gobierno Regional de O´higgins",
+      "comuna": null,
+      "region": "O´higgins",
+      "alcance": "regional",
+      "monto_max": 5000000,
+      "fecha_inicio": "2026-08-13",
+      "fecha_fin": "2026-09-16",
+      "beneficiarios": "Persona Jurídica",
+      "tipos_org": [
+        "otra_osc"
+      ],
+      "url_bases": null,
+      "fuente_url": "https://fondos.gob.cl/ficha/goreohiggins/establecimientos-educacionales/",
+      "extraido_en": "2026-12-05T22:20:49",
+      "confianza": 0.8,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-08-13",
+          "fecha_fin": "2026-09-16",
+          "fuente_url": "https://fondos.gob.cl/ficha/goreohiggins/establecimientos-educacionales/"
+        }
+      ]
+    }
+  ],
+  "adjudicaciones": []
+}

@@ -1,0 +1,38 @@
+{
+  "fuente": "santander",
+  "fondos": [
+    {
+      "slug": "santander-fondos-concursables-2026",
+      "nombre": "Fondos Concursables Santander 2026",
+      "institucion": "Banco Santander",
+      "comuna": null,
+      "region": null,
+      "alcance": "privado",
+      "monto_max": null,
+      "fecha_inicio": "2026-04-08",
+      "fecha_fin": "2026-05-06",
+      "beneficiarios": "Organizaciones sociales y comunitarias de derecho privado que tengan al menos un año de vigencia y trabajen con población en situación de vulnerabilidad.",
+      "tipos_org": [
+        "junta_vecinos",
+        "adulto_mayor",
+        "club_deportivo",
+        "centro_cultural",
+        "otra_osc"
+      ],
+      "url_bases": "https://banco.santander.cl/informacion/resultados-de-concursos/archivos/bases-fondos-concursables-2026",
+      "fuente_url": "https://banco.santander.cl/nuestro-banco/sostenibilidad/fondos-concursables",
+      "extraido_en": "2026-12-05T22:21:42",
+      "confianza": 0.4,
+      "requisitos": [],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2026-04-08",
+          "fecha_fin": "2026-05-06",
+          "fuente_url": "https://app.santanderx.com/calls/fondos-concursables-santander-2026"
+        }
+      ]
+    }
+  ],
+  "adjudicaciones": []
+}

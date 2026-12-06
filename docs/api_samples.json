@@ -1,0 +1,450 @@
+{
+ "GET /config": {
+  "fecha_simulada": "2026-03-20",
+  "fecha_real": "2026-12-05",
+  "comunas_mapa": {
+   "Santiago": {
+    "lat": -33.4489,
+    "lon": -70.6693
+   },
+   "Ñuñoa": {
+    "lat": -33.4569,
+    "lon": -70.5975
+   },
+   "La Pintana": {
+    "lat": -33.5833,
+    "lon": -70.6333
+   }
+  }
+ },
+ "GET /organizaciones": [
+  {
+   "comuna": "Santiago",
+   "id": 1,
+   "inscrita_19862": true,
+   "ficticia": true,
+   "fecha_vigencia_directiva": "2027-06-30",
+   "nombre": "Junta de Vecinos Barrio Matta Sur (FICTICIA - demo)",
+   "tipo": "junta_vecinos",
+   "inscrita_registro_municipal": true
+  }
+ ],
+ "GET /fondos?fecha_referencia=2026-03-20": [
+  {
+   "comuna": "La Pintana",
+   "alcance": "comunal",
+   "fecha_inicio": null,
+   "beneficiarios": null,
+   "url_bases": "https://pmv.dideco.cl/Bases-Fondo-PMV-2026-Con-Todas-Las-Organizaciones.pdf",
+   "extraido_en": "2026-12-05T22:25:54Z",
+   "institucion": "Municipalidad de La Pintana",
+   "nombre": "Fondo PMV 2026",
+   "id": 10,
+   "slug": "lapintana-fondo-pmv-2026",
+   "region": "Metropolitana",
+   "monto_max": null,
+   "fecha_fin": null,
+   "tipos_org": [],
+   "fuente_url": "https://pmv.dideco.cl/Bases-Fondo-PMV-2026-Con-Todas-Las-Organizaciones.pdf",
+   "confianza": 0.1,
+   "n_requisitos": 0,
+   "abierto": false
+  },
+  {
+   "comuna": null,
+   "alcance": "nacional",
+   "fecha_inicio": "2024-06-10",
+   "beneficiarios": "Organizaciones",
+   "url_bases": null,
+   "extraido_en": "2026-12-05T22:20:49Z",
+   "institucion": "Subsecretaria de Energía - SUBDE",
+   "nombre": "FONDO DE ACCESO A LA ENERGÍA (FAE)",
+   "id": 6,
+   "slug": "fondosgob-fondo-de-acceso-a-la-energia-fae",
+   "region": null,
+   "monto_max": null,
+   "fecha_fin": "2024-08-04",
+   "tipos_org": [
+    "junta_vecinos",
+    "organizacion_funcional",
+    "otra_osc"
+   ],
+   "fuente_url": "https://fondos.gob.cl/ficha/subde/fae2024/",
+   "confianza": 0.6,
+   "n_requisitos": 0,
+   "abierto": false
+  }
+ ],
+ "POST /match {\"fecha_referencia\":\"2026-03-20\"}": {
+  "organizacion": {
+   "id": 1,
+   "nombre": "Junta de Vecinos Barrio Matta Sur (FICTICIA - demo)",
+   "ficticia": true
+  },
+  "fecha_referencia": "2026-03-20",
+  "califica_n": 9,
+  "total": 19,
+  "resultados": [
+   {
+    "fondo": {
+     "comuna": "Santiago",
+     "alcance": "comunal",
+     "fecha_inicio": "2026-03-16",
+     "institucion": "Ilustre Municipalidad de Santiago",
+     "nombre": "Fondo de Desarrollo Vecinal (FONDEVE)",
+     "id": 11,
+     "monto_max": 2800000,
+     "fecha_fin": "2026-04-10",
+     "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf",
+     "confianza": 1.0
+    },
+    "califica": true,
+    "motivos": [
+     "Postulación abierta: cierra en 21 días (2026-04-10)",
+     "Tu organización es de Santiago",
+     "Acepta organizaciones del tipo junta vecinos",
+     "Inscrita en registro municipal",
+     "Directiva vigente hasta 2027-06-30",
+     "Inscrita en el Registro de Receptores de Fondos Públicos (Ley 19.862)"
+    ],
+    "bloqueos": [],
+    "por_verificar": [
+     "Certificado de vigencia de la personalidad jurídica",
+     "Rol Único Tributario (RUT) de la organización",
+     "Balance y patrimonio certificado por contador (organizaciones Ley 20.500)",
+     "Acta de asamblea extraordinaria",
+     "Declaración jurada simple del representante legal",
+     "Certificado de cuenta bancaria",
+     "Certificado de Registro de Receptor de Fondos Públicos",
+     "Cotizaciones del presupuesto"
+    ],
+    "dias_para_cierre": 21
+   },
+   {
+    "fondo": {
+     "comuna": null,
+     "alcance": "regional",
+     "fecha_inicio": "2026-03-06",
+     "institucion": "Gobierno Regional de Tarapacá",
+     "nombre": "FONDO NACIONAL DE DESARROLLO REGIONAL 8% 2026 CONCURSO SEGURIDAD CIUDADANA",
+     "id": 8,
+     "monto_max": 30000000,
+     "fecha_fin": "2026-03-31",
+     "fuente_url": "https://fondos.gob.cl/ficha/goretarapaca/fndr-seguridad-ciudadana/",
+     "confianza": 0.8
+    },
+    "califica": false,
+    "motivos": [
+     "Postulación abierta: cierra en 11 días (2026-03-31)",
+     "Acepta organizaciones del tipo junta vecinos"
+    ],
+    "bloqueos": [
+     "Fondo del Gobierno Regional de Tarapacá; tu organización es de la Región Metropolitana"
+    ],
+    "por_verificar": [],
+    "dias_para_cierre": 11
+   }
+  ]
+ },
+ "GET /fondos/11": {
+  "comuna": "Santiago",
+  "alcance": "comunal",
+  "fecha_inicio": "2026-03-16",
+  "beneficiarios": "Juntas de Vecinos y Vecinas (art. 43 ley 19.418)",
+  "url_bases": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf",
+  "extraido_en": "2026-12-05T22:25:55Z",
+  "institucion": "Ilustre Municipalidad de Santiago",
+  "nombre": "Fondo de Desarrollo Vecinal (FONDEVE)",
+  "id": 11,
+  "slug": "munistgo-fondeve-2026",
+  "region": "Metropolitana",
+  "monto_max": 2800000,
+  "fecha_fin": "2026-04-10",
+  "tipos_org": [
+   "junta_vecinos"
+  ],
+  "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf",
+  "confianza": 1.0,
+  "requisitos": [
+   {
+    "codigo": "registro_municipal",
+    "fondo_id": 11,
+    "documento": "Vigencia en el Registro Municipal de Transferencias de Fondos Públicos",
+    "pagina": 11,
+    "id": 13,
+    "condicion": "La organización debe estar vigente al momento de postular",
+    "cita_textual": "la organización debe estar vigente en el Registro Municipal de Transferencias de Fondos Públicos",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "codigo": "vigencia_directiva",
+    "fondo_id": 11,
+    "documento": "Directorio vigente",
+    "pagina": 12,
+    "id": 14,
+    "condicion": "Vigente al momento de la postulación",
+    "cita_textual": "El directorio de la organización postulante, debe estar vigente al momento de la postulación",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   }
+  ],
+  "hitos": [
+   {
+    "fondo_id": 11,
+    "etapa": "postulacion",
+    "fecha_fin": "2026-04-10",
+    "id": 11,
+    "fecha_inicio": "2026-03-16",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 11,
+    "etapa": "evaluacion",
+    "fecha_fin": "2026-04-17",
+    "id": 12,
+    "fecha_inicio": "2026-04-13",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 11,
+    "etapa": "subsanacion",
+    "fecha_fin": "2026-05-04",
+    "id": 13,
+    "fecha_inicio": "2026-04-20",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 11,
+    "etapa": "evaluacion",
+    "fecha_fin": "2026-05-15",
+    "id": 14,
+    "fecha_inicio": "2026-05-06",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 11,
+    "etapa": "adjudicacion",
+    "fecha_fin": "2026-06-19",
+    "id": 15,
+    "fecha_inicio": "2026-06-08",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 11,
+    "etapa": "rendicion",
+    "fecha_fin": "2026-12-15",
+    "id": 16,
+    "fecha_inicio": null,
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   }
+  ]
+ },
+ "GET /fondos/11/checklist": {
+  "fondo_id": 11,
+  "fondo": "Fondo de Desarrollo Vecinal (FONDEVE)",
+  "organizacion": "Junta de Vecinos Barrio Matta Sur (FICTICIA - demo)",
+  "resumen": {
+   "cumple": 4,
+   "falta": 0,
+   "por_verificar": 8
+  },
+  "items": [
+   {
+    "codigo": "registro_municipal",
+    "fondo_id": 11,
+    "documento": "Vigencia en el Registro Municipal de Transferencias de Fondos Públicos",
+    "pagina": 11,
+    "id": 13,
+    "condicion": "La organización debe estar vigente al momento de postular",
+    "cita_textual": "la organización debe estar vigente en el Registro Municipal de Transferencias de Fondos Públicos",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf",
+    "estado": "cumple",
+    "nota": "Según tu perfil"
+   },
+   {
+    "codigo": "vigencia_directiva",
+    "fondo_id": 11,
+    "documento": "Directorio vigente",
+    "pagina": 12,
+    "id": 14,
+    "condicion": "Vigente al momento de la postulación",
+    "cita_textual": "El directorio de la organización postulante, debe estar vigente al momento de la postulación",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf",
+    "estado": "cumple",
+    "nota": "Directiva vigente hasta 2027-06-30"
+   }
+  ]
+ },
+ "GET /calendario?fecha_referencia=2026-03-20": {
+  "fecha_referencia": "2026-03-20",
+  "proxima": {
+   "fondo_id": 11,
+   "fondo": "Fondo de Desarrollo Vecinal (FONDEVE)",
+   "etapa": "postulacion",
+   "fecha_inicio": "2026-03-16",
+   "fecha_fin": "2026-04-10",
+   "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+  },
+  "eventos": [
+   {
+    "fondo_id": 11,
+    "fondo": "Fondo de Desarrollo Vecinal (FONDEVE)",
+    "etapa": "postulacion",
+    "fecha_inicio": "2026-03-16",
+    "fecha_fin": "2026-04-10",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 12,
+    "fondo": "Fondo de Seguridad Vecinal (FONSEVE)",
+    "etapa": "postulacion",
+    "fecha_inicio": "2026-03-16",
+    "fecha_fin": "2026-04-10",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   },
+   {
+    "fondo_id": 13,
+    "fondo": "Turismo y Recreación",
+    "etapa": "postulacion",
+    "fecha_inicio": "2026-03-16",
+    "fecha_fin": "2026-04-10",
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/03/Fondos-Concursables-2026-mod23.pdf"
+   }
+  ]
+ },
+ "GET /normas?ley=19418": {
+  "ley": "19418",
+  "fuente": "Croma · Contraloría General de la República",
+  "disponible": false,
+  "nota": "La Ley 19418 no está disponible en LeyChile vía Croma; se muestran dictámenes que la citan.",
+  "articulos": [],
+  "dictamenes": [
+   {
+    "id": "017723N16",
+    "numero": "17723",
+    "fecha": "2016-03-07",
+    "materia": "Atiende presentación del diputado Felipe Letelier Norambuena a través de la cual se realizan diversas consultas acerca de la relación entre las juntas de vecinos y las organizaciones comunitarias funcionales.",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/017723N16/html",
+    "fuentes_legales": "ley 19418 art/2 lt/b, ley 19418 art/2 lt/d, ley 19418 art/43 num/1 lt/a, ley 19418 tit/VI, ley 19418 art/26 lt/f, ley 19418 art/27 inc/1, ley 19418 art/27 inc/2, ley 19418 art/45, ley 19418 art/8 inc/1, ley 19418 art/8 inc/4, ley 19418 art/8 inc/5, ley 19418 tit/II par/1",
+    "articulos_citados": [
+     "2",
+     "8",
+     "26",
+     "27",
+     "43",
+     "45"
+    ],
+    "pdf_url": "https://www.contraloria.cl/pdfbuscador/dictamenes/017723N16/pdf"
+   },
+   {
+    "id": "074643N14",
+    "numero": "74643",
+    "fecha": "2014-09-29",
+    "materia": "Se ajustó a derecho la decisión de la Municipalidad de Zapallar de rechazar la postulación de la Junta de Vecinos La Encierra y alrededores de Catapilco al programa Fondeve año 2013, por no ajustarse a las bases que rigieron el concurso.",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/074643N14/html",
+    "fuentes_legales": "ley 19418 art/45 inc/2, ley 19418 art/45 inc/3, ley 10336 art/85 res 759/2003 contr num/5/3, res 759/2003 contr num/5/4",
+    "articulos_citados": [
+     "45"
+    ],
+    "pdf_url": "https://www.contraloria.cl/pdfbuscador/dictamenes/074643N14/pdf"
+   }
+  ]
+ },
+ "GET /adjudicaciones?limit=2": {
+  "resumen": [
+   {
+    "comuna": "Santiago",
+    "adjudicados": 501,
+    "no_adjudicados": 0,
+    "monto_total": 404617415,
+    "anios": [
+     2026
+    ]
+   },
+   {
+    "comuna": "Ñuñoa",
+    "adjudicados": 85,
+    "no_adjudicados": 173,
+    "monto_total": 0,
+    "anios": [
+     2025
+    ]
+   }
+  ],
+  "geojson": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -70.6693,
+       -33.4489
+      ]
+     },
+     "properties": {
+      "comuna": "Santiago",
+      "adjudicados": 501,
+      "no_adjudicados": 0,
+      "monto_total": 404617415,
+      "anios": [
+       2026
+      ],
+      "nivel": "comuna"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -70.5975,
+       -33.4569
+      ]
+     },
+     "properties": {
+      "comuna": "Ñuñoa",
+      "adjudicados": 85,
+      "no_adjudicados": 173,
+      "monto_total": 0,
+      "anios": [
+       2025
+      ],
+      "nivel": "comuna"
+     }
+    }
+   ]
+  },
+  "total": 759,
+  "filas": [
+   {
+    "fondo_nombre": null,
+    "proyecto": "ADQUISICIÓN DE GUITARRAS",
+    "fondo_id": null,
+    "anio": 2026,
+    "adjudicado": true,
+    "lon": null,
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/07/NOMINA-BENEFICIARIOS-FONDOS-CONCURSABLES-2026.pdf",
+    "id": 1,
+    "organizacion": "GRUPO FOLKLORICO ADULTO MAYOR ALEGRIA OTOÑAL Nº 2",
+    "monto": 1500000,
+    "comuna": "Santiago",
+    "lat": null
+   },
+   {
+    "fondo_nombre": null,
+    "proyecto": "VIGILANCIA Y PREVENCIÓN COMUNITARIA",
+    "fondo_id": null,
+    "anio": 2026,
+    "adjudicado": true,
+    "lon": null,
+    "fuente_url": "https://documentos.munistgo.cl/wp-content/uploads/2026/07/NOMINA-BENEFICIARIOS-FONDOS-CONCURSABLES-2026.pdf",
+    "id": 2,
+    "organizacion": "COMITE DE SEGURIDAD Y ADELANTAMIENTO MANUEL DE AMAT",
+    "monto": 2799920,
+    "comuna": "Santiago",
+    "lat": null
+   }
+  ]
+ }
+}

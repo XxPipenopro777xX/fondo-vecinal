@@ -1,0 +1,109 @@
+{
+  "fuente": "PRUEBA fuente ficticia",
+  "fondos": [
+    {
+      "slug": "prueba-fondo-a",
+      "nombre": "PRUEBA Fondo A",
+      "institucion": "PRUEBA Institucion",
+      "comuna": "Santiago",
+      "alcance": "comunal",
+      "monto_max": 1000000,
+      "fecha_inicio": "2027-01-10",
+      "fecha_fin": "2027-02-10",
+      "beneficiarios": "PRUEBA organizaciones comunitarias",
+      "tipos_org": ["junta_vecinos", "club_deportivo"],
+      "url_bases": "https://example.com/prueba/bases-a",
+      "fuente_url": "https://example.com/prueba/fondo-a",
+      "extraido_en": "2026-12-01T10:00:00",
+      "confianza": 0.9,
+      "requisitos": [
+        {
+          "documento": "PRUEBA Certificado de vigencia de directiva",
+          "condicion": "vigente al cierre de la postulacion",
+          "codigo": "vigencia_directiva",
+          "cita_textual": "PRUEBA cita textual uno",
+          "pagina": 3,
+          "fuente_url": "https://example.com/prueba/fondo-a"
+        },
+        {
+          "documento": "PRUEBA Personalidad juridica",
+          "condicion": null,
+          "codigo": "personalidad_juridica",
+          "cita_textual": "PRUEBA cita textual dos",
+          "pagina": null,
+          "fuente_url": "https://example.com/prueba/fondo-a"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "postulacion",
+          "fecha_inicio": "2027-01-10",
+          "fecha_fin": "2027-02-10",
+          "fuente_url": "https://example.com/prueba/fondo-a"
+        }
+      ]
+    },
+    {
+      "slug": "prueba-fondo-b",
+      "nombre": "PRUEBA Fondo B",
+      "institucion": "PRUEBA Municipio",
+      "comuna": null,
+      "alcance": "nacional",
+      "monto_max": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "beneficiarios": null,
+      "tipos_org": [],
+      "url_bases": null,
+      "fuente_url": "https://example.com/prueba/fondo-b",
+      "extraido_en": "2026-12-01T10:00:00",
+      "confianza": 0.4,
+      "requisitos": [
+        {
+          "documento": "PRUEBA Declaracion jurada",
+          "condicion": null,
+          "codigo": null,
+          "cita_textual": null,
+          "pagina": null,
+          "fuente_url": "https://example.com/prueba/fondo-b"
+        }
+      ],
+      "hitos": [
+        {
+          "etapa": "evaluacion",
+          "fecha_inicio": null,
+          "fecha_fin": null,
+          "fuente_url": null
+        }
+      ]
+    }
+  ],
+  "adjudicaciones": [
+    {
+      "fondo_slug": "prueba-fondo-a",
+      "fondo_nombre": "PRUEBA Fondo A",
+      "organizacion": "PRUEBA Org 1",
+      "proyecto": "PRUEBA proyecto uno",
+      "monto": 500000,
+      "anio": 2026,
+      "comuna": "Santiago",
+      "adjudicado": true,
+      "lat": null,
+      "lon": null,
+      "fuente_url": "https://example.com/prueba/nomina-1"
+    },
+    {
+      "fondo_slug": null,
+      "fondo_nombre": "PRUEBA nomina no adjudicados",
+      "organizacion": "PRUEBA Org 2",
+      "proyecto": null,
+      "monto": null,
+      "anio": 2026,
+      "comuna": "Nunoa",
+      "adjudicado": false,
+      "lat": null,
+      "lon": null,
+      "fuente_url": "https://example.com/prueba/nomina-2"
+    }
+  ]
+}

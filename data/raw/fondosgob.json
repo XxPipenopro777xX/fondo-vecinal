@@ -1,0 +1,318 @@
+{
+ "fuente": "fondosgob",
+ "generado_en": "2026-12-06T01:20:49.276843+00:00",
+ "items": [
+  {
+   "url": "https://fondos.gob.cl/",
+   "tipo": "home",
+   "cache_key": "fondosgob_home",
+   "json": null,
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://fondos.gob.cl/searchernew/participaci%c3%b3n%20ciudadana/",
+   "tipo": "listado",
+   "cache_key": "fondosgob_listado_participacion",
+   "json": {
+    "fondos": [
+     {
+      "nombre": "Fondo Nacional de Desarrollo Regional - FNDR 8% Comunitario",
+      "institucion": "Gobierno Regional de O´higgins",
+      "estado": "abierto",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "Entre $3.000.000 y $25.000.000",
+      "fecha_inicio_texto": "25/04/2025",
+      "fecha_fin_texto": "23/05/2025",
+      "beneficiarios": "Persona Jurídica",
+      "url_detalle": "https://fondos.gob.cl/ficha/goreohiggins/fndr8-comunitario2025/",
+      "url_bases": null
+     },
+     {
+      "nombre": "CONCURSO DE VINCULACIÓN CON LA COMUNIDAD 8% PARA GRANDES EVENTOS GOBIERNO REGIONAL DE ANTOFAGASTA AÑO 2026",
+      "institucion": "Gobierno Regional de Antofagasta",
+      "estado": "abierto",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "$100.000.000",
+      "fecha_inicio_texto": "16/02/2026",
+      "fecha_fin_texto": "06/03/2026",
+      "beneficiarios": "Persona Jurídica",
+      "url_detalle": "https://fondos.gob.cl/ficha/goreantofagasta/grandeseventos/",
+      "url_bases": null
+     },
+     {
+      "nombre": "FONDO DE FORTALECIMIENTO DE ORGANIZACIONES DE INTERÉS PÚBLICO (FFOIP)",
+      "institucion": "Ministerio Secretaría General de Gobierno",
+      "estado": "abierto",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "Entre $2.500.000 hasta $10.000.000",
+      "fecha_inicio_texto": "02/03/2026",
+      "fecha_fin_texto": "24/04/2026",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/segegob/ffoip/",
+      "url_bases": null
+     },
+     {
+      "nombre": "SUBVENCIÓN MUNICIPAL PUDAHUEL 2026",
+      "institucion": "I. Municipalidad de Pudahuel",
+      "estado": "abierto",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "Entre $1.300.000 hasta $4.000.000",
+      "fecha_inicio_texto": "15/03/2026",
+      "fecha_fin_texto": "28/04/2026",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/",
+      "url_bases": null
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://fondos.gob.cl/searchernew/ciudad%2c%20vivienda%20e%20infraestructura/",
+   "tipo": "listado",
+   "cache_key": "fondosgob_listado_ciudad",
+   "json": {
+    "fondos": [
+     {
+      "nombre": "PROGRAMA MEJORAMIENTO DE BARRIOS",
+      "institucion": "Subsecretaría De Desarrollo Regional y Administrativo - SUBDERE",
+      "estado": "cerrado",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "No aplica",
+      "fecha_inicio_texto": "01/01/2024",
+      "fecha_fin_texto": "31/12/2024",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/subdere/pmb/",
+      "url_bases": null,
+      "_listado": "https://fondos.gob.cl/searchernew/ciudad%2c%20vivienda%20e%20infraestructura/"
+     },
+     {
+      "nombre": "FONDO DE ACCESO A LA ENERGÍA (FAE)",
+      "institucion": "Subsecretaria de Energía - SUBDE",
+      "estado": "cerrado",
+      "categoria": "Ciudad, vivienda e Infraestructura",
+      "monto_max_texto": "-",
+      "fecha_inicio_texto": "10/06/2024",
+      "fecha_fin_texto": "04/08/2024",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/subde/fae2024/",
+      "url_bases": null,
+      "_listado": "https://fondos.gob.cl/searchernew/ciudad%2c%20vivienda%20e%20infraestructura/"
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://fondos.gob.cl/searchernew/seguridad%20ciudadana/",
+   "tipo": "listado",
+   "cache_key": "fondosgob_listado_seguridad",
+   "json": {
+    "fondos": [
+     {
+      "nombre": "FNDR - Línea Seguridad Ciudadana y Protección Civil",
+      "institucion": "Gobierno Regional de Los Lagos",
+      "estado": "cerrado",
+      "categoria": "Seguridad Ciudadana",
+      "monto_max_texto": "Entre $5.000.000 hasta $15.000.000",
+      "fecha_inicio_texto": "14/01/2026",
+      "fecha_fin_texto": "11/03/2026",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/goreloslagos/seguridad-civil/",
+      "url_bases": null,
+      "_listado": "https://fondos.gob.cl/searchernew/seguridad%20ciudadana/"
+     },
+     {
+      "nombre": "FONDO NACIONAL DE DESARROLLO REGIONAL 8% 2026 CONCURSO SEGURIDAD CIUDADANA",
+      "institucion": "Gobierno Regional de Tarapacá",
+      "estado": "cerrado",
+      "categoria": "Seguridad Ciudadana",
+      "monto_max_texto": "Hasta $30.000.000",
+      "fecha_inicio_texto": "06/03/2026",
+      "fecha_fin_texto": "31/03/2026",
+      "beneficiarios": "Organizaciones",
+      "url_detalle": "https://fondos.gob.cl/ficha/goretarapaca/fndr-seguridad-ciudadana/",
+      "url_bases": null,
+      "_listado": "https://fondos.gob.cl/searchernew/seguridad%20ciudadana/"
+     },
+     {
+      "nombre": "FNDR 8% Región de O'Higgins - Establecimientos educacionales 2026 / Entidades Públicas y Privadas",
+      "institucion": "Gobierno Regional de O´higgins",
+      "estado": "cerrado",
+      "categoria": "Seguridad Ciudadana",
+      "monto_max_texto": "Hasta $5.000.000",
+      "fecha_inicio_texto": "13/08/2026",
+      "fecha_fin_texto": "16/09/2026",
+      "beneficiarios": "Persona Jurídica",
+      "url_detalle": "https://fondos.gob.cl/ficha/goreohiggins/establecimientos-educacionales/",
+      "url_bases": null,
+      "_listado": "https://fondos.gob.cl/searchernew/seguridad%20ciudadana/"
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://fondos.gob.cl/ficha/segegob/ffoip/",
+   "tipo": "bases",
+   "cache_key": "fondosgob_bases_1",
+   "json": {
+    "nombre": "Fondo de Fortalecimiento de Organizaciones de Interés Público (FFOIP)",
+    "institucion": "Ministerio Secretaría General de Gobierno",
+    "comuna": null,
+    "anio": 2026,
+    "monto_max_texto": "Entre $2.500.000 hasta $10.000.000",
+    "beneficiarios": "Organizaciones de interés público, especialmente las que poseen la calidad de interés público y están inscritas en el COIP.",
+    "requisitos": [
+     {
+      "documento": "Inhabilidad",
+      "condicion": "No estar sujeto a ninguna inhabilidad de las señaladas en el punto 3.2 de las presentes Bases.",
+      "cita_textual": "\"No estar sujeto a ninguna inhabilidad de las señaladas en el punto 3.2 de las presentes Bases.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Multiplicidad Postulación",
+      "condicion": "Postula con un proyecto -independiente de la modalidad- en el Concurso 2026.",
+      "cita_textual": "\"Postula con un proyecto -independiente de la modalidad- en el Concurso 2026.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Montos/Modalidad",
+      "condicion": "Postulación correcta en la comuna o región seleccionada, acreditando que el proyecto sea local/regional o nacional.",
+      "cita_textual": "\"Postulación correcta en la comuna o región seleccionada, acreditando que el proyecto sea local/regional o nacional.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Catastro OIP",
+      "condicion": "Solicitar la inscripción a través del sitio antes del término de las postulaciones del Concurso.",
+      "cita_textual": "\"Aquellas organizaciones que no poseen la calidad de interés público, deben solicitar la inscripción... antes del término de las postulaciones del Concurso.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Registro Colaboradores del Estado",
+      "condicion": "Contar con inscripción en el Registro Central de Personas Jurídicas Receptoras de Fondos Públicos.",
+      "cita_textual": "\"La organización postulante deberá contar con inscripción en el Registro Central...\"",
+      "pagina": null
+     },
+     {
+      "documento": "Multiplicidad Coordinador/a y/o Profesionales",
+      "condicion": "La persona coordinadora podrá figurar en un máximo de un proyecto.",
+      "cita_textual": "\"La persona coordinadora o cualquier otra que realice funciones en el equipo de trabajo podrá figurar en un máximo de un (1) proyecto a nivel nacional remuneradamente.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Restricción de Honorarios",
+      "condicion": "El Proyecto no destina más del 50% de los recursos postulados en la categoría de Honorarios, a personas de la Directiva.",
+      "cita_textual": "\"El Proyecto no destina más del 50% de los recursos postulados en la categoría de Honorarios, a personas de la Directiva.\"",
+      "pagina": null
+     },
+     {
+      "documento": "Antigüedad",
+      "condicion": "Todas las organizaciones deberán tener una antigüedad mínima de 2 años.",
+      "cita_textual": "\"Todas las organizaciones, deberán tener una antigüedad mínima de 2 años al momento de presentar su postulación.\"",
+      "pagina": null
+     }
+    ],
+    "hitos": [
+     {
+      "etapa": "Inicio de postulaciones",
+      "fecha_inicio_texto": "02 de marzo de 2026",
+      "fecha_fin_texto": "24 de abril de 2026",
+      "cita_textual": "\"El lanzamiento del concurso será el día 02 de marzo de 2026 y las postulaciones estarán abiertas hasta el 24 de abril de 2026 (hasta las 23:59 horas).\""
+     },
+     {
+      "etapa": "Cierre de postulaciones",
+      "fecha_inicio_texto": "02 de marzo de 2026",
+      "fecha_fin_texto": "10 de abril de 2026 a las 16:00 horas",
+      "cita_textual": "\"Las postulaciones en formato papel serán desde el 02 de marzo de 2026 y se recibirán hasta el 10 de abril de 2026 a las 16:00 horas.\""
+     },
+     {
+      "etapa": "Postulación por correo certificado",
+      "fecha_inicio_texto": "02 de marzo de 2026",
+      "fecha_fin_texto": "10 de abril de 2026",
+      "cita_textual": "\"Las postulaciones por correo certificado deberán ser enviadas desde el 02 de marzo al 10 de abril de 2026.\""
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  },
+  {
+   "url": "https://fondos.gob.cl/ficha/munpudahuel/subvencionpudahuel/",
+   "tipo": "bases",
+   "cache_key": "fondosgob_bases_2",
+   "json": {
+    "nombre": "SUBVENCIÓN MUNICIPAL PUDAHUEL 2026",
+    "institucion": "I. Municipalidad de Pudahuel",
+    "comuna": "Pudahuel",
+    "anio": 2026,
+    "monto_max_texto": "Entre $1.300.000 hasta $4.000.000",
+    "beneficiarios": "Organizaciones Funcionales, Territoriales y Personalidades Jurídicas sin Fines de Lucro, de la comuna de Pudahuel.",
+    "requisitos": [
+     {
+      "documento": "Inhabilidades",
+      "condicion": null,
+      "cita_textual": "Tener rendición pendiente de la organización o algún integrante de la directiva (titular o suplente).",
+      "pagina": null
+     },
+     {
+      "documento": "Inhabilidades",
+      "condicion": null,
+      "cita_textual": "Haber postulado el año 2025.",
+      "pagina": null
+     },
+     {
+      "documento": "Inhabilidades",
+      "condicion": null,
+      "cita_textual": "Parentesco entre la directiva (titular o suplente).",
+      "pagina": null
+     },
+     {
+      "documento": "Indicaciones sobre la Postulación según Ordenanza",
+      "condicion": null,
+      "cita_textual": "Los miembros de la directiva de una organización sólo podrán postular a una subvención municipal por cada proceso anual.",
+      "pagina": null
+     },
+     {
+      "documento": "Indicaciones sobre la Postulación según Ordenanza",
+      "condicion": null,
+      "cita_textual": "En el caso de que miembros de una directiva pertenezcan a dos o más organizaciones comunitarias y postulen, en representación de cada una de ellas, a subvenciones municipales, se preferirá aquella postulación que haya sido presentada primero, rechazándose las demás.",
+      "pagina": null
+     }
+    ],
+    "hitos": [
+     {
+      "etapa": "Fecha de inicio de postulaciones",
+      "fecha_inicio_texto": "15 mar. 26",
+      "fecha_fin_texto": null,
+      "cita_textual": null
+     },
+     {
+      "etapa": "Fecha de cierre de postulaciones",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": "28 abr. 26",
+      "cita_textual": null
+     },
+     {
+      "etapa": "Entrega de Resultados",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": "24 ago. 26",
+      "cita_textual": null
+     },
+     {
+      "etapa": "Firma de convenios",
+      "fecha_inicio_texto": null,
+      "fecha_fin_texto": "25 sept. 26",
+      "cita_textual": null
+     }
+    ]
+   },
+   "error": null,
+   "tiene_markdown": true
+  }
+ ]
+}
