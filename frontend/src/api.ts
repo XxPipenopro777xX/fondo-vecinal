@@ -1,6 +1,6 @@
 import type {
   AdjudicacionesResponse, Calendario, Checklist, Config, Fondo, FondoDetalle, MatchResponse,
-  NormasResponse, Organizacion,
+  NormasResponse, Organizacion, PerfilIn,
 } from './types'
 
 export const API = '/api'
@@ -13,9 +13,9 @@ export async function getJSON<T>(path: string): Promise<T> {
   return (await res.json()) as T
 }
 
-async function postJSON<T>(path: string, body: unknown): Promise<T> {
+async function postJSON<T>(path: string, body: unknown, method: 'POST' | 'PUT' = 'POST'): Promise<T> {
   const res = await fetch(API + path, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
@@ -33,6 +33,8 @@ const qs = (p: Record<string, string | number | boolean | undefined | null>) => 
 export const api = {
   config: () => getJSON<Config>('/config'),
   organizaciones: () => getJSON<Organizacion[]>('/organizaciones'),
+  crearOrganizacion: (p: PerfilIn) => postJSON<Organizacion>('/organizaciones', p),
+  actualizarOrganizacion: (id: number, p: PerfilIn) => postJSON<Organizacion>(`/organizaciones/${id}`, p, 'PUT'),
   fondos: (p: { comuna?: string; abiertos?: boolean; fecha_referencia?: string } = {}) =>
     getJSON<Fondo[]>('/fondos' + qs(p)),
   fondo: (id: number) => getJSON<FondoDetalle>(`/fondos/${id}`),

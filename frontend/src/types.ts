@@ -19,6 +19,19 @@ export interface Organizacion {
   ficticia: boolean
 }
 
+export type TipoOrg = 'junta_vecinos' | 'organizacion_funcional' | 'club_deportivo' | 'centro_cultural' |
+  'adulto_mayor' | 'otra_osc'
+
+// Cuerpo de POST /organizaciones y PUT /organizaciones/{id}. Sin RUT ni datos de personas.
+export interface PerfilIn {
+  nombre: string
+  tipo: TipoOrg
+  comuna: string
+  fecha_vigencia_directiva: string | null
+  inscrita_19862: boolean
+  inscrita_registro_municipal: boolean
+}
+
 export interface Fondo {
   id: number
   slug: string

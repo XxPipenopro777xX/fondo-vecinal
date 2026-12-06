@@ -18,11 +18,14 @@ from __future__ import annotations
 import re
 from contextlib import asynccontextmanager
 from datetime import date
+from types import SimpleNamespace
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, Field
 from sqlmodel import Session, func, select
 
 from .db import get_session, init_db
@@ -110,9 +113,49 @@ def config() -> dict:
     }
 
 
+TIPOS_ORG = ("junta_vecinos", "organizacion_funcional", "club_deportivo", "centro_cultural",
+             "adulto_mayor", "otra_osc")
+
+
+class OrganizacionIn(BaseModel):
+    """Perfil editable. Sin RUT ni datos de personas: el match no los necesita."""
+    nombre: str = Field(default="Mi organización", min_length=1, max_length=120)
+    tipo: Literal["junta_vecinos", "organizacion_funcional", "club_deportivo", "centro_cultural",
+                  "adulto_mayor", "otra_osc"]
+    comuna: str = Field(min_length=1, max_length=60)
+    fecha_vigencia_directiva: Optional[date] = None
+    inscrita_19862: bool = False
+    inscrita_registro_municipal: bool = False
+
+
 @app.get("/organizaciones")
 def organizaciones(session: Session = Depends(get_session)) -> list[Organizacion]:
     return list(session.exec(select(Organizacion)).all())
+
+
+@app.post("/organizaciones", status_code=201)
+def crear_organizacion(body: OrganizacionIn, session: Session = Depends(get_session)) -> Organizacion:
+    org = Organizacion(**body.model_dump(), ficticia=False)
+    session.add(org)
+    session.commit()
+    session.refresh(org)
+    return org
+
+
+@app.put("/organizaciones/{org_id}")
+def actualizar_organizacion(org_id: int, body: OrganizacionIn,
+                            session: Session = Depends(get_session)) -> Organizacion:
+    org = session.get(Organizacion, org_id)
+    if not org:
+        raise HTTPException(404, "Organización no encontrada")
+    if org.ficticia:
+        raise HTTPException(403, "La organización de demo no se edita; crea tu propio perfil")
+    for k, v in body.model_dump().items():
+        setattr(org, k, v)
+    session.add(org)
+    session.commit()
+    session.refresh(org)
+    return org
 
 
 @app.get("/fondos")
@@ -162,7 +205,8 @@ class MatchIn(BaseModel):
 @app.post("/match")
 def match(body: MatchIn, session: Session = Depends(get_session)) -> dict:
     hoy = body.fecha_referencia or date.today()
-    org = _get_org(session, body.organizacion_id).model_copy()
+    # Copia desacoplada de la sesión: el perfil ad hoc nunca debe escribirse en la BD.
+    org = SimpleNamespace(**_get_org(session, body.organizacion_id).model_dump())
     for campo in ("tipo", "comuna", "fecha_vigencia_directiva", "inscrita_19862", "inscrita_registro_municipal"):
         v = getattr(body, campo)
         if v is not None:
@@ -236,8 +280,16 @@ def calendario(organizacion_id: Optional[int] = None, fecha_referencia: Optional
     org = _get_org(session, organizacion_id)
     eventos = []
     for f in session.exec(_fondos_visibles(session)).all():
-        if solo_califica and not evaluar(org, f, _requisitos(session, f.id), hoy).califica:
-            continue
+        if solo_califica:
+            # Se incluye el fondo si la organización aplica salvo por el cierre de la postulación:
+            # sus etapas posteriores (subsanación, adjudicación, rendición) pueden seguir vigentes.
+            r = evaluar(org, f, _requisitos(session, f.id), hoy)
+            if [b for b in r.bloqueos if not b.startswith("Postulación cerrada")]:
+                continue
+            if f.fecha_fin and f.fecha_fin < hoy and not any(
+                (h.fecha_fin or h.fecha_inicio or date.min) >= hoy for h in _hitos(session, f.id)
+            ):
+                continue
         for h in _hitos(session, f.id):
             eventos.append({"fondo_id": f.id, "fondo": f.nombre, "etapa": h.etapa,
                             "fecha_inicio": h.fecha_inicio, "fecha_fin": h.fecha_fin,

@@ -144,6 +144,23 @@ export default function RadarFondos({ organizacionId, fechaReferencia, onSelectF
         </p>
       </header>
 
+      {si.length === 0 && (() => {
+        const soloPlazo = no.filter(
+          (r) => r.bloqueos.length > 0 && r.bloqueos.every((b) => b.startsWith('Postulación cerrada')),
+        )
+        return (
+          <div className="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+            <p className="font-semibold">No hay fondos con postulación abierta para tu perfil a esta fecha.</p>
+            {soloPlazo.length > 0 && (
+              <p className="mt-1">
+                Cumples el perfil de {soloPlazo.length} {soloPlazo.length === 1 ? 'fondo' : 'fondos'} cuya postulación
+                ya cerró: revisa sus requisitos para prepararte para la próxima convocatoria.
+              </p>
+            )}
+          </div>
+        )
+      })()}
+
       <ul className="space-y-4">
         {si.map((r) => (
           <Tarjeta key={r.fondo.id} r={r} onSelectFondo={onSelectFondo} />
@@ -154,14 +171,14 @@ export default function RadarFondos({ organizacionId, fechaReferencia, onSelectF
         <div className="mt-6">
           <button
             type="button"
-            aria-expanded={abierto}
+            aria-expanded={abierto || si.length === 0}
             aria-controls="no-calificas"
             onClick={() => setAbierto((v) => !v)}
             className={`rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100 ${FOCO}`}
           >
             {abierto ? '▾' : '▸'} No calificas ({no.length})
           </button>
-          {abierto && (
+          {(abierto || si.length === 0) && (
             <ul id="no-calificas" className="mt-4 space-y-4">
               {no.map((r) => (
                 <Tarjeta key={r.fondo.id} r={r} onSelectFondo={onSelectFondo} />
